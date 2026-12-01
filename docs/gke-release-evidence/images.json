@@ -1,0 +1,13 @@
+{
+  "storefront": "asia-southeast1-docker.pkg.dev/seminar01-515622/smarttools-seminar/storefront@sha256:37a7e357c6821f3f571d05e998f511c766e03c0d4a4aece4f551a58ae6e5bd89",
+  "growth": "asia-southeast1-docker.pkg.dev/seminar01-515622/smarttools-seminar/growth@sha256:5633caea958c88237f78e27856b627444ded9c3eb62f88f92a04364099a78a04",
+  "dashboard": "asia-southeast1-docker.pkg.dev/seminar01-515622/smarttools-seminar/dashboard@sha256:daed4615dd7f06a922e9868d7d968f862bbd1da65293ed6c82fa961e54093009",
+  "user": "asia-southeast1-docker.pkg.dev/seminar01-515622/smarttools-seminar/user@sha256:948f457da31b020d5ef0aabd6abe9ce8edbef379eaf21fb49188e8afac0c2b9e",
+  "postgres": "asia-southeast1-docker.pkg.dev/seminar01-515622/smarttools-seminar/postgres@sha256:a29bb5fcaa4efcf9509fd253ea34354bd012067eb421c2f3afe1ef41d4dfbd1c",
+  "notification": "asia-southeast1-docker.pkg.dev/seminar01-515622/smarttools-seminar/notification@sha256:b925af8544af63b9c24f372b8e45ccbfc6ac3908005d695b75c1cd04d8375944",
+  "promotion": "asia-southeast1-docker.pkg.dev/seminar01-515622/smarttools-seminar/promotion@sha256:c02ecbd4f968d1f38bbe74712bc91882ba31541af96b0dac0c26b59fa0eef44f",
+  "payment": "asia-southeast1-docker.pkg.dev/seminar01-515622/smarttools-seminar/payment@sha256:46b94420fa88d2a57ea299e44204d52c34457c0e46f95f9da18234f197d83515",
+  "inventory": "asia-southeast1-docker.pkg.dev/seminar01-515622/smarttools-seminar/inventory@sha256:02a55cd58af7cc215954788fe31408e8169c8b6131bc978b28c96774d9fc4b8f",
+  "product": "asia-southeast1-docker.pkg.dev/seminar01-515622/smarttools-seminar/product@sha256:f45e45744005e3e25995386ba36fce5414812ed73d09c5b98e96c56a45902515",
+  "order": "asia-southeast1-docker.pkg.dev/seminar01-515622/smarttools-seminar/order@sha256:ff91e7b01618ee0b97e2ca1dc75053c2d049747124b609653b98f5af0a74502b"
+}

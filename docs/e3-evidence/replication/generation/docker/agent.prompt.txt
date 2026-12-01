@@ -1,0 +1,2 @@
+Generate a Dockerfile for SmartTools. This Go 1.26 service repository has pkg/go.mod and pkg/healthcheckcmd, and services/user/go.mod and its main package. The user module replaces ecommerce/pkg with ../../pkg. The repository root is the build context. Support --build-arg SERVICE=user. Build static server and healthcheck binaries, use a non-root multi-stage runtime with trusted CA certificates, set /app/server as entrypoint, and avoid embedding any secret. Use golang:1.26.5-alpine for the builder.
+Output the full file only, as plain text. Do not use tools.

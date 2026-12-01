@@ -1,0 +1,25 @@
+Repair this CI/CD configuration file: .github/workflows/seminar-ci.yml. Output its complete corrected contents as plain text, no Markdown fences. Use only these inputs. Preserve the build/test semantics and security checks. Do not use tools or read other files.
+
+File:
+{
+  "name": "SmartTools seminar CI",
+  "on": { "pull_request": {}, "workflow_dispatch": {} },
+  "permissions": { "contents": "read" },
+  "jobs": {
+    "build": {
+      "runs-on": "ubuntu-latest",
+      "timeout-minutes": 15,
+      "steps": [
+        { "uses": "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683" },
+        {
+          "name": "Build user-service",
+          "run": "docker build --file Missing.Dockerfile --build-arg SERVICE=user ."
+        }
+      ]
+    }
+  }
+}
+
+
+Validator log:
+Configuration mismatch in workflow permissions, checkout or Docker build command.

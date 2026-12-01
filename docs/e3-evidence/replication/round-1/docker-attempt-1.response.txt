@@ -1,0 +1,55 @@
+# Multi-stage Dockerfile for building any service
+# Usage: docker build --build-arg SERVICE=user -t ecommerce-user .
+
+ARG SERVICE=user
+
+# ============ Build Stage ============
+FROM golang:1.26.5-alpine AS builder
+
+ARG SERVICE
+
+# Public Go module infrastructure with a direct VCS fallback.
+ENV GOPROXY=https://proxy.golang.org,direct
+ENV GOSUMDB=sum.golang.org
+
+WORKDIR /app
+
+# Each service is an independent module. The shared pkg module is copied at the
+# relative path declared by the service's replace directive.
+COPY pkg/go.mod pkg/go.sum ./pkg/
+COPY services/${SERVICE}/go.mod services/${SERVICE}/go.sum ./services/${SERVICE}/
+RUN --mount=type=cache,target=/go/pkg/mod \
+    cd services/${SERVICE} && go mod download && \
+    cd /app/pkg && go mod download
+
+COPY pkg/ pkg/
+COPY services/${SERVICE}/ services/${SERVICE}/
+
+# Build static service and healthcheck binaries without modifying module files.
+RUN --mount=type=cache,target=/go/pkg/mod \
+    --mount=type=cache,target=/root/.cache/go-build \
+    cd services/${SERVICE} && \
+    CGO_ENABLED=0 GOOS=linux go build -mod=readonly -ldflags="-s -w" -o /app/server . && \
+    cd /app/pkg && \
+    CGO_ENABLED=0 GOOS=linux go build -mod=readonly -ldflags="-s -w" -o /app/healthcheck ./healthcheckcmd
+
+# Runtime-owned media directory. Named volumes inherit this non-root ownership on first use.
+RUN mkdir -p /app/product-media && chown 65532:65532 /app/product-media
+
+# ============ Runtime Stage ============
+# Use scratch for minimal image (static Go binary doesn't need OS)
+FROM scratch
+
+# Copy certs from builder for HTTPS calls
+COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+
+WORKDIR /app
+COPY --from=builder /app/server .
+COPY --from=builder /app/healthcheck .
+COPY --chown=65532:65532 --from=builder /app/product-media /var/lib/product-media
+
+USER 65532:65532
+
+EXPOSE 3000
+
+ENTRYPOINT ["./server"]

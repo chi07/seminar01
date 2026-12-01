@@ -1,0 +1,47 @@
+Repair this CI/CD configuration file: main.tf. Output its complete corrected contents as plain text, no Markdown fences. Use only these inputs. Preserve the build/test semantics and security checks. Do not use tools or read other files.
+
+File:
+terraform {
+  required_version = ">= 1.6, < 2.0"
+}
+
+variable "service_name" {
+  type    = string
+  default = "smarttools"
+}
+
+resource "terraform_data" "release" {
+  input = var.missing_name
+}
+
+output "service_name" {
+  value = terraform_data.release.output
+}
+
+
+Validator log:
+$ terraform fmt -check -no-color
+
+$ terraform init -backend=false -input=false -no-color
+Initializing provider plugins...
+- terraform.io/builtin/terraform is built in to Terraform
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+
+$ terraform validate -no-color
+
+Error: Reference to undeclared input variable
+
+  on main.tf line 11, in resource "terraform_data" "release":
+  11:   input = var.missing_name
+
+An input variable with the name "missing_name" has not been declared. This
+variable can be declared with a variable "missing_name" {} block.

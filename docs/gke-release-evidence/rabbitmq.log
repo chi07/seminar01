@@ -1,0 +1,5 @@
+Will connect to rabbitmq-0:15672
+Will connect to rabbitmq-0:15692
+Will connect to rabbitmq-0:25672
+Will connect to rabbitmq-0:5672
+Successfully connected to ports 5672, 15672, 15692, 25672 on node rabbit@rabbitmq-0 (using node hostname resolution)

@@ -1,0 +1,2 @@
+Generate formatted Terraform HCL using Terraform >= 1.6 and < 2.0. Use only a local backend and built-in terraform_data, no external provider. Declare string variable service_name, default smarttools; resource terraform_data.release input must reference it; output service_name must equal terraform_data.release.output.
+Output the full file only, as plain text. Do not use tools.

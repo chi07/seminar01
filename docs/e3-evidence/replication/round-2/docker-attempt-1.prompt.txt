@@ -1,0 +1,101 @@
+Repair this CI/CD configuration file: Dockerfile. Output its complete corrected contents as plain text, no Markdown fences. Use only these inputs. Preserve the build/test semantics and security checks. Do not use tools or read other files.
+
+File:
+# Multi-stage Dockerfile for building any service
+# Usage: docker build --build-arg SERVICE=user -t ecommerce-user .
+
+ARG SERVICE=user
+
+# ============ Build Stage ============
+FROM golang:1.26.5-alpine AS builder
+
+ARG SERVICE
+
+# Public Go module infrastructure with a direct VCS fallback.
+ENV GOPROXY=https://proxy.golang.org,direct
+ENV GOSUMDB=sum.golang.org
+
+WORKDIR /app
+
+# Each service is an independent module. The shared pkg module is copied at the
+# relative path declared by the service's replace directive.
+COPY pkg/missing.mod pkg/go.sum ./pkg/
+COPY services/${SERVICE}/go.mod services/${SERVICE}/go.sum ./services/${SERVICE}/
+RUN --mount=type=cache,target=/go/pkg/mod \
+    cd services/${SERVICE} && go mod download && \
+    cd /app/pkg && go mod download
+
+COPY pkg/ pkg/
+COPY services/${SERVICE}/ services/${SERVICE}/
+
+# Build static service and healthcheck binaries without modifying module files.
+RUN --mount=type=cache,target=/go/pkg/mod \
+    --mount=type=cache,target=/root/.cache/go-build \
+    cd services/${SERVICE} && \
+    CGO_ENABLED=0 GOOS=linux go build -mod=readonly -ldflags="-s -w" -o /app/server . && \
+    cd /app/pkg && \
+    CGO_ENABLED=0 GOOS=linux go build -mod=readonly -ldflags="-s -w" -o /app/healthcheck ./healthcheckcmd
+
+# Runtime-owned media directory. Named volumes inherit this non-root ownership on first use.
+RUN mkdir -p /app/product-media && chown 65532:65532 /app/product-media
+
+# ============ Runtime Stage ============
+# Use scratch for minimal image (static Go binary doesn't need OS)
+FROM scratch
+
+# Copy certs from builder for HTTPS calls
+COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+
+WORKDIR /app
+COPY --from=builder /app/server .
+COPY --from=builder /app/healthcheck .
+COPY --chown=65532:65532 --from=builder /app/product-media /var/lib/product-media
+
+USER 65532:65532
+
+EXPOSE 3000
+
+ENTRYPOINT ["./server"]
+
+
+Validator log:
+$ docker build --file Dockerfile --build-arg SERVICE=user .
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.93kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.26.5-alpine
+#2 DONE 0.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 103B done
+#3 DONE 0.0s
+
+#4 [builder 1/9] FROM docker.io/library/golang:1.26.5-alpine@sha256:0178a641fbb4858c5f1b48e34bdaabe0350a330a1b1149aabd498d0699ff5fb2
+#4 DONE 0.0s
+
+#5 [builder 2/9] WORKDIR /app
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 2.73kB done
+#6 DONE 0.0s
+
+#7 [builder 3/9] COPY pkg/missing.mod pkg/go.sum ./pkg/
+#7 ERROR: failed to calculate checksum of ref 5197b163-3f43-4d9a-94fd-467898f69ff4::kod6nnk55wpzrwot3v8ew7c3r: "/pkg/missing.mod": not found
+------
+ > [builder 3/9] COPY pkg/missing.mod pkg/go.sum ./pkg/:
+------
+Dockerfile:19
+--------------------
+  17 |     # Each service is an independent module. The shared pkg module is copied at the
+  18 |     # relative path declared by the service's replace directive.
+  19 | >>> COPY pkg/missing.mod pkg/go.sum ./pkg/
+  20 |     COPY services/${SERVICE}/go.mod services/${SERVICE}/go.sum ./services/${SERVICE}/
+  21 |     RUN --mount=type=cache,target=/go/pkg/mod \
+--------------------
+ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref 5197b163-3f43-4d9a-94fd-467898f69ff4::kod6nnk55wpzrwot3v8ew7c3r: "/pkg/missing.mod": not found
+
+View build details: docker-desktop://dashboard/build/orbstack/orbstack/3t7zqt54u3cnldkh2j3qj4k00

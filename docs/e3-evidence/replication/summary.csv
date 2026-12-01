@@ -1,0 +1,13 @@
+round,case,eligible,retry_pass,ai_pass,ai_calls,rejected,timeouts
+round-1,docker,1,0,1,1,0,0
+round-1,pipeline,1,0,0,3,3,0
+round-1,terraform,1,0,1,1,0,0
+round-2,docker,1,0,1,1,0,0
+round-2,pipeline,1,0,0,3,3,0
+round-2,terraform,1,0,1,1,0,0
+round-3,docker,1,0,1,1,0,0
+round-3,pipeline,1,0,0,1,0,1
+round-3,terraform,1,0,1,1,0,0
+all,docker,3,0,3,3,0,0
+all,pipeline,3,0,0,7,6,1
+all,terraform,3,0,3,3,0,0

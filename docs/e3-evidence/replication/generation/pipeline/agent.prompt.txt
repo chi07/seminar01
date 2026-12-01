@@ -1,0 +1,2 @@
+Generate GitHub Actions workflow in JSON syntax (valid YAML). Trigger on pull_request and workflow_dispatch. Use contents: read, a build job on ubuntu-latest with 15-minute timeout, and exactly two steps. First use actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683. Then run exactly 'docker build --file Dockerfile --build-arg SERVICE=user .' from the repo root.
+Output the full file only, as plain text. Do not use tools.

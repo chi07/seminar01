@@ -1,0 +1,63 @@
+$ docker build --file Dockerfile --build-arg SERVICE=user .
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 680B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.26.5-alpine
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 103B done
+#3 DONE 0.1s
+
+#4 [builder 1/9] FROM docker.io/library/golang:1.26.5-alpine@sha256:0178a641fbb4858c5f1b48e34bdaabe0350a330a1b1149aabd498d0699ff5fb2
+#4 DONE 0.0s
+
+#5 [stage-1 1/4] WORKDIR /app
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 147.97kB done
+#6 DONE 0.0s
+
+#7 [builder 9/9] RUN go build -trimpath -ldflags="-s -w" -o /out/healthcheck ./healthcheckcmd
+#7 CACHED
+
+#8 [stage-1 3/4] COPY --from=builder /out/server /app/server
+#8 CACHED
+
+#9 [builder 5/9] COPY services/user/ ./services/user/
+#9 CACHED
+
+#10 [builder 6/9] WORKDIR /src/services/user
+#10 CACHED
+
+#11 [builder 2/9] RUN apk add --no-cache ca-certificates
+#11 CACHED
+
+#12 [builder 4/9] COPY pkg/ ./pkg/
+#12 CACHED
+
+#13 [stage-1 2/4] COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+#13 CACHED
+
+#14 [builder 3/9] WORKDIR /src
+#14 CACHED
+
+#15 [builder 7/9] RUN go build -trimpath -ldflags="-s -w" -o /out/server .
+#15 CACHED
+
+#16 [builder 8/9] WORKDIR /src/pkg
+#16 CACHED
+
+#17 [stage-1 4/4] COPY --from=builder /out/healthcheck /app/healthcheck
+#17 CACHED
+
+#18 exporting to image
+#18 exporting layers done
+#18 writing image sha256:6432b698e3bbbdec0fa6acaf49e425ba174619d570afb1986624a11083c6bf21 done
+#18 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/orbstack/orbstack/skymhy8ink0orizfydm7uxosj

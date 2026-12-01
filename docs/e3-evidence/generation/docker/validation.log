@@ -1,0 +1,114 @@
+$ docker build --file Dockerfile --build-arg SERVICE=user .
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 680B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.26.5-alpine
+#2 DONE 0.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 103B done
+#3 DONE 0.1s
+
+#4 [builder 1/9] FROM docker.io/library/golang:1.26.5-alpine@sha256:0178a641fbb4858c5f1b48e34bdaabe0350a330a1b1149aabd498d0699ff5fb2
+#4 CACHED
+
+#5 [stage-1 1/4] WORKDIR /app
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 147.97kB 0.0s done
+#6 DONE 0.1s
+
+#7 [builder 2/9] RUN apk add --no-cache ca-certificates
+#7 1.103 OK: 8744 KiB in 17 packages
+#7 DONE 1.2s
+
+#8 [builder 3/9] WORKDIR /src
+#8 DONE 0.0s
+
+#9 [builder 4/9] COPY pkg/ ./pkg/
+#9 DONE 0.0s
+
+#10 [builder 5/9] COPY services/user/ ./services/user/
+#10 DONE 0.0s
+
+#11 [builder 6/9] WORKDIR /src/services/user
+#11 DONE 0.0s
+
+#12 [builder 7/9] RUN go build -trimpath -ldflags="-s -w" -o /out/server .
+#12 0.123 go: downloading github.com/gofiber/fiber/v2 v2.52.6
+#12 0.124 go: downloading github.com/rs/xid v1.6.0
+#12 0.126 go: downloading github.com/jackc/pgx/v5 v5.7.2
+#12 0.126 go: downloading golang.org/x/crypto v0.31.0
+#12 0.970 go: downloading github.com/go-playground/validator/v10 v10.23.0
+#12 0.978 go: downloading github.com/prometheus/client_golang v1.20.5
+#12 0.988 go: downloading github.com/valyala/fasthttp v1.58.0
+#12 0.988 go: downloading go.opentelemetry.io/otel v1.32.0
+#12 1.181 go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.32.0
+#12 1.245 go: downloading go.opentelemetry.io/otel/sdk v1.32.0
+#12 1.276 go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.32.0
+#12 1.301 go: downloading go.opentelemetry.io/otel/trace v1.32.0
+#12 1.309 go: downloading github.com/jackc/puddle/v2 v2.2.2
+#12 1.323 go: downloading github.com/google/uuid v1.6.0
+#12 1.324 go: downloading github.com/mattn/go-colorable v0.1.13
+#12 1.328 go: downloading github.com/mattn/go-isatty v0.0.20
+#12 1.359 go: downloading github.com/mattn/go-runewidth v0.0.16
+#12 1.359 go: downloading github.com/valyala/bytebufferpool v1.0.0
+#12 1.408 go: downloading github.com/tinylib/msgp v1.2.5
+#12 1.413 go: downloading github.com/gabriel-vasile/mimetype v1.4.3
+#12 1.413 go: downloading github.com/go-playground/universal-translator v0.18.1
+#12 1.414 go: downloading github.com/leodido/go-urn v1.4.0
+#12 1.417 go: downloading golang.org/x/text v0.21.0
+#12 1.417 go: downloading github.com/beorn7/perks v1.0.1
+#12 1.464 go: downloading github.com/cespare/xxhash/v2 v2.3.0
+#12 1.468 go: downloading github.com/prometheus/client_model v0.6.1
+#12 2.121 go: downloading github.com/prometheus/common v0.55.0
+#12 2.122 go: downloading github.com/prometheus/procfs v0.15.1
+#12 2.398 go: downloading google.golang.org/protobuf v1.35.1
+#12 2.634 go: downloading github.com/klauspost/compress v1.17.11
+#12 2.932 go: downloading github.com/go-logr/logr v1.4.2
+#12 2.933 go: downloading go.opentelemetry.io/otel/metric v1.32.0
+#12 2.948 go: downloading github.com/jackc/pgpassfile v1.0.0
+#12 3.039 go: downloading github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761
+#12 3.054 go: downloading golang.org/x/sys v0.28.0
+#12 3.070 go: downloading go.opentelemetry.io/proto/otlp v1.3.1
+#12 3.070 go: downloading github.com/andybalholm/brotli v1.1.1
+#12 3.511 go: downloading github.com/valyala/tcplisten v1.0.0
+#12 3.523 go: downloading golang.org/x/sync v0.10.0
+#12 3.609 go: downloading github.com/rivo/uniseg v0.2.0
+#12 3.640 go: downloading github.com/philhofer/fwd v1.1.3-0.20240916144458-20a13a1f6b7c
+#12 3.654 go: downloading github.com/go-playground/locales v0.14.1
+#12 3.790 go: downloading github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
+#12 4.727 go: downloading github.com/go-logr/stdr v1.2.2
+#12 5.031 go: downloading google.golang.org/grpc v1.67.1
+#12 6.060 go: downloading github.com/cenkalti/backoff/v4 v4.3.0
+#12 6.060 go: downloading github.com/grpc-ecosystem/grpc-gateway/v2 v2.23.0
+#12 6.494 go: downloading golang.org/x/net v0.33.0
+#12 7.221 go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20241104194629-dd2ea8efbc28
+#12 7.223 go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20241104194629-dd2ea8efbc28
+#12 DONE 20.6s
+
+#13 [builder 8/9] WORKDIR /src/pkg
+#13 DONE 0.0s
+
+#14 [builder 9/9] RUN go build -trimpath -ldflags="-s -w" -o /out/healthcheck ./healthcheckcmd
+#14 DONE 0.3s
+
+#15 [stage-1 2/4] COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+#15 DONE 0.0s
+
+#16 [stage-1 3/4] COPY --from=builder /out/server /app/server
+#16 DONE 0.0s
+
+#17 [stage-1 4/4] COPY --from=builder /out/healthcheck /app/healthcheck
+#17 DONE 0.0s
+
+#18 exporting to image
+#18 exporting layers 0.0s done
+#18 writing image sha256:6432b698e3bbbdec0fa6acaf49e425ba174619d570afb1986624a11083c6bf21 done
+#18 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/orbstack/orbstack/qol3rafsz1ejnot5wq518glvh

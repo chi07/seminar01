@@ -1,0 +1,40 @@
+$ docker build --file Dockerfile --build-arg SERVICE=user .
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.93kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.26.5-alpine
+#2 DONE 0.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 103B done
+#3 DONE 0.0s
+
+#4 [builder 1/9] FROM docker.io/library/golang:1.26.5-alpine@sha256:0178a641fbb4858c5f1b48e34bdaabe0350a330a1b1149aabd498d0699ff5fb2
+#4 DONE 0.0s
+
+#5 [builder 2/9] WORKDIR /app
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 147.97kB 0.0s done
+#6 DONE 0.1s
+
+#7 [builder 3/9] COPY pkg/missing.mod pkg/go.sum ./pkg/
+#7 ERROR: failed to calculate checksum of ref 5197b163-3f43-4d9a-94fd-467898f69ff4::q9jk9hnb43v6871kzzzqevdta: "/pkg/missing.mod": not found
+------
+ > [builder 3/9] COPY pkg/missing.mod pkg/go.sum ./pkg/:
+------
+Dockerfile:19
+--------------------
+  17 |     # Each service is an independent module. The shared pkg module is copied at the
+  18 |     # relative path declared by the service's replace directive.
+  19 | >>> COPY pkg/missing.mod pkg/go.sum ./pkg/
+  20 |     COPY services/${SERVICE}/go.mod services/${SERVICE}/go.sum ./services/${SERVICE}/
+  21 |     RUN --mount=type=cache,target=/go/pkg/mod \
+--------------------
+ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref 5197b163-3f43-4d9a-94fd-467898f69ff4::q9jk9hnb43v6871kzzzqevdta: "/pkg/missing.mod": not found
+
+View build details: docker-desktop://dashboard/build/orbstack/orbstack/4hpfi71otlzepx9jhm749pl0f

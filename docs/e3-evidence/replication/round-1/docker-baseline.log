@@ -1,0 +1,66 @@
+$ docker build --file Dockerfile --build-arg SERVICE=user .
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.95kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.26.5-alpine
+#2 DONE 1.7s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 103B done
+#3 DONE 0.1s
+
+#4 [builder 1/9] FROM docker.io/library/golang:1.26.5-alpine@sha256:0178a641fbb4858c5f1b48e34bdaabe0350a330a1b1149aabd498d0699ff5fb2
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 147.97kB 0.0s done
+#5 DONE 0.1s
+
+#6 [builder 2/9] WORKDIR /app
+#6 CACHED
+
+#7 [builder 3/9] COPY pkg/go.mod pkg/go.sum ./pkg/
+#7 CACHED
+
+#8 [builder 5/9] RUN --mount=type=cache,target=/go/pkg/mod     cd services/user && go mod download &&     cd /app/pkg && go mod download
+#8 CACHED
+
+#9 [builder 9/9] RUN mkdir -p /app/product-media && chown 65532:65532 /app/product-media
+#9 CACHED
+
+#10 [stage-1 1/5] COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+#10 CACHED
+
+#11 [stage-1 2/5] WORKDIR /app
+#11 CACHED
+
+#12 [stage-1 3/5] COPY --from=builder /app/server .
+#12 CACHED
+
+#13 [builder 8/9] RUN --mount=type=cache,target=/go/pkg/mod     --mount=type=cache,target=/root/.cache/go-build     cd services/user &&     CGO_ENABLED=0 GOOS=linux go build -mod=readonly -ldflags="-s -w" -o /app/server . &&     cd /app/pkg &&     CGO_ENABLED=0 GOOS=linux go build -mod=readonly -ldflags="-s -w" -o /app/healthcheck ./healthcheckcmd
+#13 CACHED
+
+#14 [stage-1 4/5] COPY --from=builder /app/healthcheck .
+#14 CACHED
+
+#15 [builder 6/9] COPY pkg/ pkg/
+#15 CACHED
+
+#16 [builder 7/9] COPY services/user/ services/user/
+#16 CACHED
+
+#17 [builder 4/9] COPY services/user/go.mod services/user/go.sum ./services/user/
+#17 CACHED
+
+#18 [stage-1 5/5] COPY --chown=65532:65532 --from=builder /app/product-media /var/lib/product-media
+#18 CACHED
+
+#19 exporting to image
+#19 exporting layers done
+#19 writing image sha256:8202b6ae86e7e4b16f1e2a705d50016bec1cf76a25083719b905dd1ecbf81076 done
+#19 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/orbstack/orbstack/l1cdjdb0wy3cxunvfslexc4ls

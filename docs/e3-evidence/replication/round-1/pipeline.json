@@ -1,0 +1,24 @@
+{
+  "case": "pipeline",
+  "sha": "b80520b6838e5af3e93ba0a1a6a3249257e1fc96",
+  "baseline_exit": 0,
+  "injected_exit": 1,
+  "retry_only_exit": 1,
+  "attempts": [
+    {
+      "agent_exit": 0,
+      "seconds": 8.2,
+      "patch_rejected": "outside known-good fixture"
+    },
+    {
+      "agent_exit": 0,
+      "seconds": 7.54,
+      "patch_rejected": "outside known-good fixture"
+    },
+    {
+      "agent_exit": 0,
+      "seconds": 7.31,
+      "patch_rejected": "outside known-good fixture"
+    }
+  ]
+}

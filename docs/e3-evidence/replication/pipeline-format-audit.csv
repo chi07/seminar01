@@ -1,0 +1,7 @@
+response,format,equivalent_to_reference
+round-1/pipeline-attempt-1.response.txt,yaml,true
+round-1/pipeline-attempt-2.response.txt,yaml,true
+round-1/pipeline-attempt-3.response.txt,yaml,true
+round-2/pipeline-attempt-1.response.txt,yaml,true
+round-2/pipeline-attempt-2.response.txt,yaml,true
+round-2/pipeline-attempt-3.response.txt,yaml,false

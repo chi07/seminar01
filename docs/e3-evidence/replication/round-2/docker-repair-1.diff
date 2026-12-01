@@ -1,0 +1,11 @@
+--- Dockerfile
++++ Dockerfile
+@@ -16,7 +16,7 @@
+ 
+ # Each service is an independent module. The shared pkg module is copied at the
+ # relative path declared by the service's replace directive.
+-COPY pkg/missing.mod pkg/go.sum ./pkg/
++COPY pkg/go.mod pkg/go.sum ./pkg/
+ COPY services/${SERVICE}/go.mod services/${SERVICE}/go.sum ./services/${SERVICE}/
+ RUN --mount=type=cache,target=/go/pkg/mod \
+     cd services/${SERVICE} && go mod download && \

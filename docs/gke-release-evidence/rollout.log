@@ -1,0 +1,58 @@
+NAME                                   READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/dashboard              1/1     1            1           52s
+deployment.apps/growth-service         1/1     1            1           51s
+deployment.apps/inventory-service      1/1     1            1           50s
+deployment.apps/notification-service   1/1     1            1           49s
+deployment.apps/order-service          1/1     1            1           48s
+deployment.apps/payment-service        1/1     1            1           48s
+deployment.apps/product-service        1/1     1            1           47s
+deployment.apps/promotion-service      1/1     1            1           47s
+deployment.apps/storefront             1/1     1            1           46s
+deployment.apps/user-service           1/1     1            1           45s
+
+NAME                        READY   AGE
+statefulset.apps/postgres   1/1     3m18s
+statefulset.apps/rabbitmq   1/1     3m18s
+
+NAME                                        READY   STATUS      RESTARTS   AGE
+pod/dashboard-897868cbb-9zpc8               1/1     Running     0          52s
+pod/database-migrations-h8dqp               0/1     Completed   0          2m20s
+pod/growth-service-84ff6b45f6-xf9c8         1/1     Running     0          51s
+pod/inventory-service-56b4f9bd46-r2nf5      1/1     Running     0          50s
+pod/notification-service-67b7fccdcf-m4wnn   1/1     Running     0          49s
+pod/order-service-9bc967d7b-kdpwd           1/1     Running     0          48s
+pod/payment-service-5c6675d575-4b79p        1/1     Running     0          48s
+pod/postgres-0                              1/1     Running     0          3m18s
+pod/product-service-847b56bfdc-h5q78        1/1     Running     0          47s
+pod/promotion-service-646ff8cd5d-rxsgz      1/1     Running     0          46s
+pod/rabbitmq-0                              1/1     Running     0          3m17s
+pod/storefront-8544f6dc87-kmctr             1/1     Running     0          46s
+pod/user-service-c587d84c8-2n4bl            1/1     Running     0          45s
+
+NAME                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/postgres-data   Bound    pvc-71f59cf8-cbbe-4fad-bb9a-da7997a4e305   10Gi       RWO            standard-rwo   <unset>                 3m20s
+persistentvolumeclaim/product-media   Bound    pvc-d8960681-6d9a-4a68-8772-08c1d3864366   10Gi       RWO            standard-rwo   <unset>                 3m19s
+persistentvolumeclaim/rabbitmq-data   Bound    pvc-23eed1de-3a93-45b5-bfe5-e11cd66123a1   10Gi       RWO            standard-rwo   <unset>                 3m19s
+
+NAME                           TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)    AGE
+service/dashboard              ClusterIP   10.5.0.195   <none>        4000/TCP   60s
+service/growth-service         ClusterIP   10.5.0.197   <none>        3000/TCP   59s
+service/inventory-service      ClusterIP   10.5.0.139   <none>        3000/TCP   58s
+service/notification-service   ClusterIP   10.5.0.218   <none>        3000/TCP   58s
+service/order-service          ClusterIP   10.5.0.182   <none>        3000/TCP   57s
+service/payment-service        ClusterIP   10.5.0.53    <none>        3000/TCP   56s
+service/postgres               ClusterIP   10.5.0.239   <none>        5432/TCP   3m23s
+service/product-service        ClusterIP   10.5.0.64    <none>        3000/TCP   55s
+service/promotion-service      ClusterIP   10.5.0.69    <none>        3000/TCP   55s
+service/rabbitmq               ClusterIP   10.5.0.105   <none>        5672/TCP   3m22s
+service/storefront             ClusterIP   10.5.0.101   <none>        3006/TCP   54s
+service/user-service           ClusterIP   10.5.0.176   <none>        3000/TCP   53s
+
+NAME                            STATUS     COMPLETIONS   DURATION   AGE
+job.batch/database-migrations   Complete   1/1           7s         2m21s
+
+NAME                                                   POD-SELECTOR                                                                                                                                  AGE
+networkpolicy.networking.k8s.io/backend-clients        app in (growth-service,inventory-service,notification-service,order-service,payment-service,product-service,promotion-service,user-service)   3m18s
+networkpolicy.networking.k8s.io/default-deny-ingress   <none>                                                                                                                                        3m17s
+networkpolicy.networking.k8s.io/postgres-clients       app in (postgres)                                                                                                                             3m16s
+networkpolicy.networking.k8s.io/rabbitmq-clients       app in (rabbitmq)                                                                                                                             3m16s

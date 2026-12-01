@@ -1,0 +1,11 @@
+--- main.tf
++++ main.tf
+@@ -8,7 +8,7 @@
+ }
+ 
+ resource "terraform_data" "release" {
+-  input = var.missing_name
++  input = var.service_name
+ }
+ 
+ output "service_name" {
