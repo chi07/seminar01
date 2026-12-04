@@ -1,0 +1,50 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 787B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.26.5-alpine
+#2 DONE 0.8s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 103B done
+#3 DONE 0.0s
+
+#4 [compile 1/5] FROM docker.io/library/golang:1.26.5-alpine@sha256:0178a641fbb4858c5f1b48e34bdaabe0350a330a1b1149aabd498d0699ff5fb2
+#4 DONE 0.0s
+
+#5 [stage-1 1/4] WORKDIR /app
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 76.14kB done
+#6 DONE 0.0s
+
+#7 [compile 2/5] WORKDIR /src
+#7 CACHED
+
+#8 [compile 3/5] COPY pkg/ ./pkg/
+#8 CACHED
+
+#9 [compile 4/5] COPY services/order/ ./services/order/
+#9 DONE 0.1s
+
+#10 [compile 5/5] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build     cd "services/order" && CGO_ENABLED=0 go build -mod=readonly -trimpath -o /out/server . &&     cd /src/pkg && CGO_ENABLED=0 go build -mod=readonly -trimpath -o /out/healthcheck ./healthcheckcmd &&     mkdir -p /out/product-media
+#10 0.131 go: downloading github.com/rabbitmq/amqp091-go v1.10.0
+#10 DONE 2.7s
+
+#11 [stage-1 2/4] COPY --from=compile /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+#11 CACHED
+
+#12 [stage-1 3/4] COPY --from=compile /out/server /out/healthcheck ./
+#12 DONE 0.1s
+
+#13 [stage-1 4/4] COPY --from=compile --chown=65532:65532 /out/product-media /var/lib/product-media
+#13 DONE 0.1s
+
+#14 exporting to image
+#14 exporting layers 0.1s done
+#14 writing image sha256:c83c2eb7023e61c0cd6217ace3a2e6ca2174ab6dd04b06e59f9d2d7949217a4f
+#14 writing image sha256:c83c2eb7023e61c0cd6217ace3a2e6ca2174ab6dd04b06e59f9d2d7949217a4f done
+#14 DONE 0.1s

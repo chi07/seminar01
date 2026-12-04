@@ -1,0 +1,10 @@
+user-service /readyz: 200
+product-service /readyz: 200
+order-service /readyz: 200
+payment-service /readyz: 200
+inventory-service /readyz: 200
+promotion-service /readyz: 200
+notification-service /readyz: 200
+growth-service /readyz: 200
+storefront /: 200; catalog API: 200
+dashboard /login: 200; admin login: PASS

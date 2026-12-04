@@ -1,0 +1,30 @@
+65532:65532 ["/app/dlqctl"]
+Usage:
+  dlqctl list           -db-url URL [-limit 50] [-timeout 15s]
+  dlqctl retry          -db-url URL -id DLQ_ID [-timeout 15s]
+  dlqctl resolve        -db-url URL -id DLQ_ID [-timeout 15s]
+  dlqctl rabbit-status  -broker-url URL -consumer NAME [-timeout 15s]
+  dlqctl rabbit-replay  -broker-url URL -consumer NAME [-limit 1] [-timeout 30s]
+DATABASE_URL and BROKER_URL are used when their flags are omitted.
+Usage of /app/loadtest:
+  -H value
+    	request header (repeatable, Name: Value)
+  -body string
+    	request body, or @path to read a file
+  -concurrency int
+    	number of concurrent workers (default 10)
+  -duration duration
+    	test duration (default 30s)
+  -max-error-rate float
+    	failure threshold from 0 to 1 (default 0.01)
+  -max-p95 duration
+    	optional p95 latency threshold; 0 disables
+  -method string
+    	HTTP method (default "GET")
+  -rate float
+    	maximum aggregate requests per second; 0 disables pacing
+  -timeout duration
+    	per-request timeout (default 10s)
+  -url string
+    	target URL (required)
+PASS: both tools start, with network isolated

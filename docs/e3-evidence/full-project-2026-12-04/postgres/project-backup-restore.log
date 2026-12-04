@@ -1,0 +1,991 @@
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+CREATE TABLE
+BEGIN
+psql:/sql/09_order_checkout_hardening.sql:2: NOTICE:  column "checkout_id" of relation "orders" already exists, skipping
+ALTER TABLE
+psql:/sql/09_order_checkout_hardening.sql:4: NOTICE:  relation "uq_orders_checkout_id" already exists, skipping
+CREATE INDEX
+INSERT 0 1
+COMMIT
+applied migration: 09 on order_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+CREATE TABLE
+BEGIN
+psql:/sql/09_payment_checkout_hardening.sql:2: NOTICE:  relation "uq_payments_order_id" already exists, skipping
+CREATE INDEX
+INSERT 0 1
+COMMIT
+applied migration: 09 on payment_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+CREATE TABLE
+BEGIN
+psql:/sql/09_promotion_checkout_hardening.sql:4: NOTICE:  column "status" of relation "promotion_usages" already exists, skipping
+psql:/sql/09_promotion_checkout_hardening.sql:4: NOTICE:  column "reversed_at" of relation "promotion_usages" already exists, skipping
+ALTER TABLE
+DO
+psql:/sql/09_promotion_checkout_hardening.sql:18: NOTICE:  relation "uq_promotion_usages_order_id" already exists, skipping
+CREATE INDEX
+INSERT 0 1
+COMMIT
+applied migration: 09 on promotion_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+CREATE TABLE
+BEGIN
+psql:/sql/09_inventory_checkout_hardening.sql:14: NOTICE:  relation "inventory_reservations" already exists, skipping
+CREATE TABLE
+CREATE INDEX
+psql:/sql/09_inventory_checkout_hardening.sql:15: NOTICE:  relation "idx_inventory_reservation_inventory" already exists, skipping
+psql:/sql/09_inventory_checkout_hardening.sql:16: NOTICE:  relation "idx_inventory_reservation_variant" already exists, skipping
+CREATE INDEX
+psql:/sql/09_inventory_checkout_hardening.sql:17: NOTICE:  relation "idx_inventory_reservation_order" already exists, skipping
+CREATE INDEX
+psql:/sql/09_inventory_checkout_hardening.sql:18: NOTICE:  relation "idx_inventory_reservation_status_expiry" already exists, skipping
+CREATE INDEX
+DO
+psql:/sql/09_inventory_checkout_hardening.sql:30: NOTICE:  function reserve_stock(pg_catalog.bpchar,pg_catalog.int4,pg_catalog.bpchar) does not exist, skipping
+DROP FUNCTION
+INSERT 0 1
+COMMIT
+applied migration: 09 on inventory_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+CREATE TABLE
+BEGIN
+psql:/sql/10_security_hardening.sql:18: NOTICE:  relation "admin_audit_logs" already exists, skipping
+CREATE TABLE
+psql:/sql/10_security_hardening.sql:20: NOTICE:  relation "idx_admin_audit_created_at" already exists, skipping
+CREATE INDEX
+psql:/sql/10_security_hardening.sql:CREATE INDEX
+21: NOTICE:  relation "idx_admin_audit_actor" already exists, skipping
+CREATE INDEX
+psql:/sql/10_security_hardening.sql:22: NOTICE:  relation "idx_admin_audit_resource" already exists, skipping
+INSERT 0 1
+COMMIT
+applied migration: 10 on user_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+CREATE TABLE
+NOTICE:  relation "schema_migrations" already exists, skipping
+BEGIN
+psql:/sql/11_phase3_payments.sql:3: NOTICE:  column "expires_at" of relation "payments" already exists, skipping
+ALTER TABLE
+UPDATE 0
+CREATE INDEX
+psql:/sql/11_phase3_payments.sql:7: NOTICE:  relation "idx_payments_pending_expiry" already exists, skipping
+psql:/sql/11_phase3_payments.sql:9: NOTICE:  column "gateway_refund_id" of relation "refunds" already exists, skipping
+ALTER TABLE
+psql:/sql/11_phase3_payments.sql:10: NOTICE:  column "updated_at" of relation "refunds" already exists, skipping
+ALTER TABLE
+UPDATE 0
+ALTER TABLE
+ALTER TABLE
+psql:/sql/11_phase3_payments.sql:16: NOTICE:  relation "idx_refunds_gateway_id" already exists, skipping
+CREATE INDEX
+psql:/sql/11_phase3_payments.sql:24: NOTICE:  relation "payment_webhook_events" already exists, skipping
+CREATE TABLE
+psql:/sql/11_phase3_payments.sql:36: NOTICE:  relation "payment_compensation_jobs" already exists, skipping
+CREATE TABLE
+psql:/sql/11_phase3_payments.sql:38: NOTICE:  relation "idx_payment_compensation_due" already exists, skipping
+CREATE INDEX
+INSERT 0 1
+COMMIT
+applied migration: 11 on payment_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+NOTICE:  relation "schema_migrations" already exists, skipping
+CREATE TABLE
+BEGIN
+psql:/sql/12_phase3_fulfillment.sql:14: NOTICE:  relation "shipments" already exists, skipping
+CREATE TABLE
+psql:/sql/12_phase3_fulfillment.sql:15: NOTICE:  relation "idx_shipments_order" already exists, skipping
+CREATE INDEX
+psql:/sql/12_phase3_fulfillment.sql:17: NOTICE:  relation "idx_shipments_provider_id" already exists, skipping
+CREATE INDEX
+psql:/sql/12_phase3_fulfillment.sql:19: NOTICE:  relation "idx_shipments_tracking" already exists, skipping
+CREATE INDEX
+psql:/sql/12_phase3_fulfillment.sql:29: NOTICE:  relation "shipment_tracking" already exists, skipping
+CREATE TABLE
+CREATE INDEX
+psql:/sql/12_phase3_fulfillment.sql:31: NOTICE:  relation "idx_shipment_tracking_timeline" already exists, skipping
+CREATE TABLE
+psql:/sql/12_phase3_fulfillment.sql:43: NOTICE:  relation "returns" already exists, skipping
+psql:/sql/12_phase3_fulfillment.sql:44: CREATE INDEX
+NOTICE:  relation "idx_returns_order" already exists, skipping
+psql:/sql/12_phase3_fulfillment.sql:45: NOTICE:  relation "idx_returns_status" already exists, skipping
+CREATE INDEX
+DROP TRIGGER
+CREATE TRIGGER
+DROP TRIGGER
+CREATE TRIGGER
+INSERT 0 1
+COMMIT
+applied migration: 12 on order_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+CREATE TABLE
+BEGIN
+psql:/sql/13_notification_service.sql:CREATE TABLE
+18: NOTICE:  relation "notification_deliveries" already exists, skipping
+psql:/sql/13_notification_service.sql:21: NOTICE:  relation "idx_notification_due" already exists, skipping
+CREATE INDEX
+psql:/sql/13_notification_service.sql:23: NOTICE:  relation "idx_notification_user" already exists, skipping
+CREATE INDEX
+psql:/sql/13_notification_service.sql:25: NOTICE:  relation "idx_notification_status" already exists, skipping
+CREATE INDEX
+INSERT 0 1
+COMMIT
+applied migration: 13 on notification_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+NOTICE:  relation "schema_migrations" already exists, skipping
+CREATE TABLE
+BEGIN
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+DO
+DROP INDEX
+CREATE INDEX
+CREATE INDEX
+ALTER TABLE
+psql:/sql/14_phase4_reliability.sql:39: NOTICE:  constraint "processed_events_status_check" of relation "processed_events" does not exist, skipping
+ALTER TABLE
+ALTER TABLE
+DO
+DO
+CREATE INDEX
+CREATE INDEX
+ALTER TABLE
+DO
+CREATE INDEX
+INSERT 0 1
+COMMIT
+applied migration: 14 on order_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+CREATE TABLE
+NOTICE:  relation "schema_migrations" already exists, skipping
+BEGIN
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+DO
+DROP INDEX
+CREATE INDEX
+CREATE INDEX
+ALTER TABLE
+psql:ALTER TABLE
+/sql/14_phase4_reliability.sql:39: NOTICE:  constraint "processed_events_status_check" of relation "processed_events" does not exist, skipping
+ALTER TABLE
+DO
+DO
+CREATE INDEX
+CREATE INDEX
+ALTER TABLE
+DO
+CREATE INDEX
+INSERT 0 1
+COMMIT
+applied migration: 14 on payment_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+NOTICE:  relation "schema_migrations" already exists, skipping
+CREATE TABLE
+BEGIN
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+DO
+DROP INDEX
+CREATE INDEX
+CREATE INDEX
+ALTER TABLE
+psql:/sql/14_phase4_reliability.sql:39: NOTICE:  constraint "processed_events_status_check" of relation "processed_events" does not exist, skipping
+ALTER TABLE
+ALTER TABLE
+DO
+DO
+CREATE INDEX
+CREATE INDEX
+ALTER TABLE
+DO
+CREATE INDEX
+INSERT 0 1
+COMMIT
+applied migration: 14 on inventory_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+CREATE TABLE
+BEGIN
+psql:/sql/15_phase5_catalog.sql:5:ALTER TABLE
+ NOTICE:  column "seo_title" of relation "products" already exists, skipping
+psql:/sql/15_phase5_catalog.sql:5: NOTICE:  column "meta_description" of relation "products" already exists, skipping
+psql:/sql/15_phase5_catalog.sql:5: NOTICE:  column "canonical_path" of relation "products" already exists, skipping
+psql:/sql/15_phase5_catalog.sql:11: NOTICE:  column "seo_title" of relation "categories" already exists, skipping
+psql:/sql/15_phase5_catalog.sql:11: NOTICE:  column "meta_description" of relation "categories" already exists, skipping
+psql:/sql/15_phase5_catalog.sql:11: NOTICE:  column "canonical_path" of relation "categories" already exists, skipping
+psql:/sql/15_phase5_catalog.sql:11: NOTICE:  column "updated_at" of relation "categories" already exists, skipping
+ALTER TABLE
+psql:/sql/15_phase5_catalog.sql:23: NOTICE:  column "storage_key" of relation "product_images" already exists, skipping
+psql:/sql/15_phase5_catalog.sql:23: NOTICE:  column "mime_type" of relation "product_images" already exists, skipping
+psql:/sql/15_phase5_catalog.sql:23: NOTICE:  column "width" of relation "product_images" already exists, skipping
+psql:/sql/15_phase5_catalog.sql:23: NOTICE:  column "height" of relation "product_images" already exists, skipping
+psql:/sql/15_phase5_catalog.sql:23: NOTICE:  column "byte_size" of relation "product_images" already exists, skipping
+psql:/sql/15_phase5_catalog.sql:23: NOTICE:  column "checksum_sha256" of relation "product_images" already exists, skipping
+psql:/sql/15_phase5_catalog.sql:23: NOTICE:  column "status" of relation "product_images" already exists, skipping
+psql:/sql/15_phase5_catalog.sql:23: NOTICE:  column "renditions" of relation "product_images" already exists, skipping
+psql:/sql/15_phase5_catalog.sql:23: NOTICE:  column "created_at" of relation "product_images" already exists, skipping
+psql:/sql/15_phase5_catalog.sql:23: NOTICE:  column "updated_at" of relation "product_images" already exists, skipping
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+UPDATE 0
+psql:/sql/15_phase5_catalog.sql:40: NOTICE:  relation "uq_product_primary_image" already exists, skipping
+CREATE INDEX
+psql:/sql/15_phase5_catalog.sql:47: NOTICE:  column "order_id" of relation "product_reviews" already exists, skipping
+psql:/sql/15_phase5_catalog.sql:47: NOTICE:  column "order_item_id" of relation "product_reviews" already exists, skipping
+psql:/sql/15_phase5_catalog.sql:47: NOTICE:  column "verified_purchase" of relation "product_reviews" already exists, skipping
+psql:/sql/15_phase5_catalog.sql:47: NOTICE:  column "status" of relation "product_reviews" already exists, skipping
+psql:/sql/15_phase5_catalog.sql:47: NOTICE:  column "updated_at" of relation "product_reviews" already exists, skipping
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+psql:/sql/15_phase5_catalog.sql:53: NOTICE:  relation "uq_product_review_user" already exists, skipping
+psql:/sql/15_phase5_catalog.sql:55: NOTICE:  relation "idx_product_reviews_public" already exists, skipping
+CREATE INDEX
+CREATE INDEX
+psql:/sql/15_phase5_catalog.sql:65: NOTICE:  relation "product_recommendations" already exists, skipping
+CREATE TABLE
+psql:/sql/15_phase5_catalog.sql:67: NOTICE:  relation "idx_product_recommendations_rank" already exists, skipping
+CREATE INDEX
+psql:/sql/15_phase5_catalog.sql:69: NOTICE:  relation "idx_products_brand_active" already exists, skipping
+CREATE INDEX
+psql:/sql/15_phase5_catalog.sql:70: NOTICE:  relation "idx_products_rating_active" already exists, skipping
+CREATE INDEX
+psql:/sql/15_phase5_catalog.sql:71: CREATE INDEX
+NOTICE:  relation "idx_products_effective_price" already exists, skipping
+psql:/sql/15_phase5_catalog.sql:75: NOTICE:  relation "idx_products_search_phase5" already exists, skipping
+CREATE INDEX
+INSERT 0 1
+COMMIT
+applied migration: 15 on product_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+CREATE TABLE
+BEGIN
+psql:/sql/16_phase5_growth.sql:20: NOTICE:  relation "outbox_events" already exists, skipping
+CREATE TABLE
+psql:/sql/16_phase5_growth.sql:22: NOTICE:  relation "idx_growth_outbox_due" already exists, skipping
+CREATE INDEX
+psql:/sql/16_phase5_growth.sql:23: NOTICE:  relation "idx_growth_outbox_aggregate" already exists, skipping
+CREATE INDEX
+psql:/sql/16_phase5_growth.sql:40: CREATE TABLE
+NOTICE:  relation "outbox_dead_letters" already exists, skipping
+psql:/sql/16_phase5_growth.sql:41: NOTICE:  relation "idx_growth_dlq_unresolved" already exists, skipping
+CREATE INDEX
+psql:/sql/16_phase5_growth.sql:55: NOTICE:  relation "processed_events" already exists, skipping
+CREATE TABLE
+psql:/sql/16_phase5_growth.sql:56: NOTICE:  relation "idx_growth_processed_due" already exists, skipping
+CREATE INDEX
+psql:/sql/16_phase5_growth.sql:71: NOTICE:  relation "consent_preferences" already exists, skipping
+CREATE TABLE
+psql:/sql/16_phase5_growth.sql:84:CREATE TABLE
+ NOTICE:  relation "consent_history" already exists, skipping
+psql:/sql/16_phase5_growth.sql:85: NOTICE:  relation "idx_consent_history_subject" already exists, skipping
+psql:/sql/16_phase5_growth.sql:CREATE INDEX
+97: NOTICE:  relation "analytics_events" already exists, skipping
+CREATE TABLE
+psql:/sql/16_phase5_growth.sql:98: NOTICE:  relation "idx_analytics_subject_time" already exists, skipping
+CREATE INDEX
+psql:/sql/16_phase5_growth.sql:114: NOTICE:  relation "carts" already exists, skipping
+CREATE TABLE
+psql:/sql/16_phase5_growth.sql:115: NOTICE:  relation "uq_active_cart_user" already exists, skipping
+CREATE INDEX
+psql:/sql/16_phase5_growth.sql:116: NOTICE:  relation "uq_active_cart_anonymous" already exists, skipping
+CREATE INDEX
+psql:/sql/16_phase5_growth.sql:117: NOTICE:  relation "uq_cart_order" already exists, skipping
+CREATE INDEX
+psql:/sql/16_phase5_growth.sql:118: NOTICE:  relation "idx_carts_abandoned" already exists, skipping
+CREATE INDEX
+psql:/sql/16_phase5_growth.sql:129: NOTICE:  relation "cart_items" already exists, skipping
+CREATE TABLE
+psql:/sql/16_phase5_growth.sql:140: NOTICE:  relation "recently_viewed" already exists, skipping
+CREATE TABLE
+psql:/sql/16_phase5_growth.sql:141: NOTICE:  relation "idx_recent_subject_time" already exists, skipping
+CREATE INDEX
+psql:CREATE TABLE
+/sql/16_phase5_growth.sql:156: NOTICE:  relation "back_stock_subscriptions" already exists, skipping
+CREATE INDEX
+psql:/sql/16_phase5_growth.sql:158: NOTICE:  relation "uq_back_stock_active" already exists, skipping
+CREATE INDEX
+psql:/sql/16_phase5_growth.sql:159: NOTICE:  relation "idx_back_stock_variant" already exists, skipping
+psql:/sql/16_phase5_growth.sql:168: NOTICE:  relation "loyalty_accounts" already exists, skipping
+CREATE TABLE
+psql:/sql/16_phase5_growth.sql:180: NOTICE:  relation "loyalty_transactions" already exists, skipping
+CREATE TABLE
+psql:/sql/16_phase5_growth.sql:181: NOTICE:  relation "idx_loyalty_history" already exists, skipping
+CREATE INDEX
+CREATE TABLE
+psql:/sql/16_phase5_growth.sql:188: NOTICE:  relation "abandoned_cart_journeys" already exists, skipping
+psql:/sql/16_phase5_growth.sql:205: NOTICE:  relation "growth_notifications" already exists, skipping
+CREATE TABLE
+psql:/sql/16_phase5_growth.sql:207: NOTICE:  relation "idx_growth_notifications_due" already exists, skipping
+CREATE INDEX
+CREATE FUNCTION
+DROP TRIGGER
+CREATE TRIGGER
+DROP TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+DROP TRIGGER
+CREATE TRIGGER
+INSERT 0 1
+COMMIT
+applied migration: 16 on growth_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+NOTICE:  relation "schema_migrations" already exists, skipping
+CREATE TABLE
+BEGIN
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+psql:/sql/17_product_media_storage.sql:16: NOTICE:  constraint "product_images_storage_provider_check" of relation "product_images" does not exist, skipping
+ALTER TABLE
+ALTER TABLE
+psql:/sql/17_product_media_storage.sql:20: NOTICE:  constraint "product_images_managed_metadata_check" of relation "product_images" does not exist, skipping
+ALTER TABLE
+ALTER TABLE
+psql:/sql/17_product_media_storage.sql:32: NOTICE:  constraint "product_images_deleting_check" of relation "product_images" does not exist, skipping
+ALTER TABLE
+ALTER TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE FUNCTION
+psql:/sql/17_product_media_storage.sql:62: NOTICE:  trigger "product_image_storage_ownership_immutable" for relation "product_images" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER
+INSERT 0 1
+COMMIT
+applied migration: 17 on product_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+all migrations are up to date
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+CREATE TABLE
+NOTICE:  relation "schema_migrations" already exists, skipping
+migration already applied: 09 on order_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+NOTICE:  relation "schema_migrations" already exists, skipping
+CREATE TABLE
+migration already applied: 09 on payment_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+NOTICE:  relation "schema_migrations" already exists, skipping
+CREATE TABLE
+migration already applied: 09 on promotion_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+NOTICE:  relation "schema_migrations" already exists, skipping
+CREATE TABLE
+migration already applied: 09 on inventory_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+NOTICE:  relation "schema_migrations" already exists, skipping
+CREATE TABLE
+migration already applied: 10 on user_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+NOTICE:  relation "schema_migrations" already exists, skipping
+CREATE TABLE
+migration already applied: 11 on payment_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+NOTICE:  relation "schema_migrations" already exists, skipping
+CREATE TABLE
+migration already applied: 12 on order_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+CREATE TABLE
+NOTICE:  relation "schema_migrations" already exists, skipping
+migration already applied: 13 on notification_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+CREATE TABLE
+NOTICE:  relation "schema_migrations" already exists, skipping
+migration already applied: 14 on order_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+NOTICE:  relation "schema_migrations" already exists, skipping
+CREATE TABLE
+migration already applied: 14 on payment_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+NOTICE:  relation "schema_migrations" already exists, skipping
+CREATE TABLE
+migration already applied: 14 on inventory_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+NOTICE:  relation "schema_migrations" already exists, skipping
+CREATE TABLE
+migration already applied: 15 on product_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+CREATE TABLE
+NOTICE:  relation "schema_migrations" already exists, skipping
+migration already applied: 16 on growth_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+NOTICE:  relation "schema_migrations" already exists, skipping
+CREATE TABLE
+migration already applied: 17 on product_db
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+all migrations are up to date
+backing up user_db
+backing up product_db
+backing up order_db
+backing up payment_db
+backing up inventory_db
+backing up promotion_db
+backing up notification_db
+backing up growth_db
+backup complete: /tmp/project-backups/20261204T044445Z
+globals.sql: OK
+manifest.info: OK
+growth_db.dump: OK
+inventory_db.dump: OK
+notification_db.dump: OK
+order_db.dump: OK
+payment_db.dump: OK
+product_db.dump: OK
+promotion_db.dump: OK
+user_db.dump: OK
+ pg_terminate_backend 
+----------------------
+(0 rows)
+
+NOTICE:  database "restore_drill_user_db_20261204044446_330" does not exist, skipping
+restored user_db into restore_drill_user_db_20261204044446_330
+            restored_database             
+------------------------------------------
+ restore_drill_user_db_20261204044446_330
+(1 row)
+
+ public_tables 
+---------------
+             5
+(1 row)
+
+    table_name     
+-------------------
+ addresses
+ admin_audit_logs
+ schema_migrations
+ users
+ wishlists
+(5 rows)
+
+restore drill succeeded for user_db (temporary database restore_drill_user_db_20261204044446_330)
+globals.sql: OK
+manifest.info: OK
+growth_db.dump: OK
+inventory_db.dump: OK
+notification_db.dump: OK
+order_db.dump: OK
+payment_db.dump: OK
+product_db.dump: OK
+promotion_db.dump: OK
+user_db.dump: OK
+ pg_terminate_backend 
+----------------------
+(0 rows)
+
+NOTICE:  database "restore_drill_product_db_20261204044446_354" does not exist, skipping
+restored product_db into restore_drill_product_db_20261204044446_354
+              restored_database              
+---------------------------------------------
+ restore_drill_product_db_20261204044446_354
+(1 row)
+
+ public_tables 
+---------------
+             7
+(1 row)
+
+       table_name        
+-------------------------
+ categories
+ product_images
+ product_recommendations
+ product_reviews
+ product_variants
+ products
+ schema_migrations
+(7 rows)
+
+restore drill succeeded for product_db (temporary database restore_drill_product_db_20261204044446_354)
+globals.sql: OK
+manifest.info: OK
+growth_db.dump: OK
+inventory_db.dump: OK
+notification_db.dump: OK
+order_db.dump: OK
+payment_db.dump: OK
+product_db.dump: OK
+promotion_db.dump: OK
+user_db.dump: OK
+ pg_terminate_backend 
+----------------------
+(0 rows)
+
+NOTICE:  database "restore_drill_order_db_20261204044446_378" does not exist, skipping
+restored order_db into restore_drill_order_db_20261204044446_378
+             restored_database             
+-------------------------------------------
+ restore_drill_order_db_20261204044446_378
+(1 row)
+
+ public_tables 
+---------------
+            10
+(1 row)
+
+      table_name      
+----------------------
+ order_items
+ order_status_history
+ orders
+ outbox_dead_letters
+ outbox_events
+ processed_events
+ returns
+ schema_migrations
+ shipment_tracking
+ shipments
+(10 rows)
+
+restore drill succeeded for order_db (temporary database restore_drill_order_db_20261204044446_378)
+globals.sql: OK
+manifest.info: OK
+growth_db.dump: OK
+inventory_db.dump: OK
+notification_db.dump: OK
+order_db.dump: OK
+payment_db.dump: OK
+product_db.dump: OK
+promotion_db.dump: OK
+user_db.dump: OK
+ pg_terminate_backend 
+----------------------
+(0 rows)
+
+NOTICE:  database "restore_drill_payment_db_20261204044447_402" does not exist, skipping
+restored payment_db into restore_drill_payment_db_20261204044447_402
+              restored_database              
+---------------------------------------------
+ restore_drill_payment_db_20261204044447_402
+(1 row)
+
+ public_tables 
+---------------
+             8
+(1 row)
+
+        table_name         
+---------------------------
+ outbox_dead_letters
+ outbox_events
+ payment_compensation_jobs
+ payment_webhook_events
+ payments
+ processed_events
+ refunds
+ schema_migrations
+(8 rows)
+
+restore drill succeeded for payment_db (temporary database restore_drill_payment_db_20261204044447_402)
+globals.sql: OK
+manifest.info: OK
+growth_db.dump: OK
+inventory_db.dump: OK
+notification_db.dump: OK
+order_db.dump: OK
+payment_db.dump: OK
+product_db.dump: OK
+promotion_db.dump: OK
+user_db.dump: OK
+ pg_terminate_backend 
+----------------------
+(0 rows)
+
+NOTICE:  database "restore_drill_inventory_db_20261204044447_426" does not exist, skipping
+restored inventory_db into restore_drill_inventory_db_20261204044447_426
+               restored_database               
+-----------------------------------------------
+ restore_drill_inventory_db_20261204044447_426
+(1 row)
+
+ public_tables 
+---------------
+             7
+(1 row)
+
+       table_name       
+------------------------
+ inventory
+ inventory_reservations
+ inventory_transactions
+ outbox_dead_letters
+ outbox_events
+ processed_events
+ schema_migrations
+(7 rows)
+
+restore drill succeeded for inventory_db (temporary database restore_drill_inventory_db_20261204044447_426)
+globals.sql: OK
+manifest.info: OK
+growth_db.dump: OK
+inventory_db.dump: OK
+notification_db.dump: OK
+order_db.dump: OK
+payment_db.dump: OK
+product_db.dump: OK
+promotion_db.dump: OK
+user_db.dump: OK
+ pg_terminate_backend 
+----------------------
+(0 rows)
+
+NOTICE:  database "restore_drill_promotion_db_20261204044447_450" does not exist, skipping
+restored promotion_db into restore_drill_promotion_db_20261204044447_450
+               restored_database               
+-----------------------------------------------
+ restore_drill_promotion_db_20261204044447_450
+(1 row)
+
+ public_tables 
+---------------
+             3
+(1 row)
+
+    table_name     
+-------------------
+ promotion_usages
+ promotions
+ schema_migrations
+(3 rows)
+
+restore drill succeeded for promotion_db (temporary database restore_drill_promotion_db_20261204044447_450)
+globals.sql: OK
+manifest.info: OK
+growth_db.dump: OK
+inventory_db.dump: OK
+notification_db.dump: OK
+order_db.dump: OK
+payment_db.dump: OK
+product_db.dump: OK
+promotion_db.dump: OK
+user_db.dump: OK
+ pg_terminate_backend 
+----------------------
+(0 rows)
+
+NOTICE:  database "restore_drill_notification_db_20261204044447_474" does not exist, skipping
+restored notification_db into restore_drill_notification_db_20261204044447_474
+                restored_database                 
+--------------------------------------------------
+ restore_drill_notification_db_20261204044447_474
+(1 row)
+
+ public_tables 
+---------------
+             2
+(1 row)
+
+       table_name        
+-------------------------
+ notification_deliveries
+ schema_migrations
+(2 rows)
+
+restore drill succeeded for notification_db (temporary database restore_drill_notification_db_20261204044447_474)
+globals.sql: OK
+manifest.info: OK
+growth_db.dump: OK
+inventory_db.dump: OK
+notification_db.dump: OK
+order_db.dump: OK
+payment_db.dump: OK
+product_db.dump: OK
+promotion_db.dump: OK
+user_db.dump: OK
+ pg_terminate_backend 
+----------------------
+(0 rows)
+
+NOTICE:  database "restore_drill_growth_db_20261204044447_498" does not exist, skipping
+restored growth_db into restore_drill_growth_db_20261204044447_498
+             restored_database              
+--------------------------------------------
+ restore_drill_growth_db_20261204044447_498
+(1 row)
+
+ public_tables 
+---------------
+            15
+(1 row)
+
+        table_name        
+--------------------------
+ abandoned_cart_journeys
+ analytics_events
+ back_stock_subscriptions
+ cart_items
+ carts
+ consent_history
+ consent_preferences
+ growth_notifications
+ loyalty_accounts
+ loyalty_transactions
+ outbox_dead_letters
+ outbox_events
+ processed_events
+ recently_viewed
+ schema_migrations
+(15 rows)
+
+restore drill succeeded for growth_db (temporary database restore_drill_growth_db_20261204044447_498)
+PASS: migration can rerun and project backup and restore scripts passed for all eight databases

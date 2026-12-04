@@ -1,0 +1,4 @@
+RUNNING
+asia-southeast1-a 1	True
+asia-southeast1-b 1	True
+Columns: zone, target worker count, group stability

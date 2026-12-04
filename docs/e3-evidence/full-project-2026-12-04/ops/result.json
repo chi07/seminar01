@@ -1,0 +1,8 @@
+{
+  "case": "ops",
+  "artifact_received": true,
+  "image_build_exit": {
+    "ops": 0
+  },
+  "validator_exit": 0
+}

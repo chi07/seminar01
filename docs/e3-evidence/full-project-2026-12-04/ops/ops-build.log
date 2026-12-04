@@ -1,0 +1,45 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 571B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.26.5-alpine
+#2 DONE 0.8s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 103B done
+#3 DONE 0.1s
+
+#4 [compile 1/6] FROM docker.io/library/golang:1.26.5-alpine@sha256:0178a641fbb4858c5f1b48e34bdaabe0350a330a1b1149aabd498d0699ff5fb2
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 126.50kB 0.0s done
+#5 DONE 0.1s
+
+#6 [compile 2/6] WORKDIR /src
+#6 CACHED
+
+#7 [compile 3/6] COPY pkg/ ./pkg/
+#7 CACHED
+
+#8 [compile 4/6] COPY cmd/ ./cmd/
+#8 DONE 0.1s
+
+#9 [compile 5/6] WORKDIR /src/cmd
+#9 DONE 0.1s
+
+#10 [compile 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build     CGO_ENABLED=0 go build -mod=readonly -trimpath -o /out/dlqctl ./dlqctl &&     CGO_ENABLED=0 go build -mod=readonly -trimpath -o /out/loadtest ./loadtest
+#10 DONE 1.0s
+
+#11 [stage-1 1/2] COPY --from=compile /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+#11 DONE 0.0s
+
+#12 [stage-1 2/2] COPY --from=compile /out/dlqctl /out/loadtest /app/
+#12 DONE 0.1s
+
+#13 exporting to image
+#13 exporting layers 0.1s done
+#13 writing image sha256:90fe78be0173f9f830ded90d4337dbc9af8d2b7a8243f5439e45aef59f7d8bfe done
+#13 DONE 0.1s

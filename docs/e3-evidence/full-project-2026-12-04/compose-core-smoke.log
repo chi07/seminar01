@@ -1,0 +1,173 @@
+ Network smarttools-e3-runtime-8592_default Creating 
+ Network smarttools-e3-runtime-8592_default Creating 
+ Volume smarttools-e3-runtime-8592_product_media Creating 
+ Volume smarttools-e3-runtime-8592_product_media Creating 
+ Volume smarttools-e3-runtime-8592_pgdata Creating 
+ Volume smarttools-e3-runtime-8592_pgdata Creating 
+ Volume smarttools-e3-runtime-8592_rabbitmqdata Creating 
+ Volume smarttools-e3-runtime-8592_rabbitmqdata Creating 
+ Volume smarttools-e3-runtime-8592_product_media Created 
+ Volume smarttools-e3-runtime-8592_product_media Created 
+ Volume smarttools-e3-runtime-8592_rabbitmqdata Created 
+ Volume smarttools-e3-runtime-8592_rabbitmqdata Created 
+ Volume smarttools-e3-runtime-8592_pgdata Created 
+ Volume smarttools-e3-runtime-8592_pgdata Created 
+ Network smarttools-e3-runtime-8592_default Created 
+ Network smarttools-e3-runtime-8592_default Created 
+ Container smarttools-e3-runtime-8592-rabbitmq-1 Creating 
+ Container smarttools-e3-runtime-8592-postgres-1 Creating 
+ Container smarttools-e3-runtime-8592-postgres-1 Created 
+ Container smarttools-e3-runtime-8592-rabbitmq-1 Created 
+ Container smarttools-e3-runtime-8592-database-migrations-1 Creating 
+ Container smarttools-e3-runtime-8592-database-migrations-1 Created 
+ Container smarttools-e3-runtime-8592-inventory-service-1 Creating 
+ Container smarttools-e3-runtime-8592-payment-service-1 Creating 
+ Container smarttools-e3-runtime-8592-product-service-1 Creating 
+ Container smarttools-e3-runtime-8592-notification-service-1 Creating 
+ Container smarttools-e3-runtime-8592-user-service-1 Creating 
+ Container smarttools-e3-runtime-8592-promotion-service-1 Creating 
+ Container smarttools-e3-runtime-8592-inventory-service-1 Created 
+ Container smarttools-e3-runtime-8592-product-service-1 Created 
+ Container smarttools-e3-runtime-8592-user-service-1 Created 
+ Container smarttools-e3-runtime-8592-notification-service-1 Created 
+ Container smarttools-e3-runtime-8592-order-service-1 Creating 
+ Container smarttools-e3-runtime-8592-growth-service-1 Creating 
+ Container smarttools-e3-runtime-8592-promotion-service-1 Created 
+ Container smarttools-e3-runtime-8592-payment-service-1 Created 
+ Container smarttools-e3-runtime-8592-order-service-1 Created 
+ Container smarttools-e3-runtime-8592-dashboard-1 Creating 
+ Container smarttools-e3-runtime-8592-growth-service-1 Created 
+ Container smarttools-e3-runtime-8592-storefront-1 Creating 
+ Container smarttools-e3-runtime-8592-dashboard-1 Created 
+ Container smarttools-e3-runtime-8592-storefront-1 Created 
+ Container smarttools-e3-runtime-8592-postgres-1 Starting 
+ Container smarttools-e3-runtime-8592-rabbitmq-1 Starting 
+ Container smarttools-e3-runtime-8592-postgres-1 Started 
+ Container smarttools-e3-runtime-8592-postgres-1 Waiting 
+ Container smarttools-e3-runtime-8592-rabbitmq-1 Started 
+ Container smarttools-e3-runtime-8592-postgres-1 Healthy 
+ Container smarttools-e3-runtime-8592-database-migrations-1 Starting 
+ Container smarttools-e3-runtime-8592-database-migrations-1 Started 
+ Container smarttools-e3-runtime-8592-rabbitmq-1 Waiting 
+ Container smarttools-e3-runtime-8592-database-migrations-1 Waiting 
+ Container smarttools-e3-runtime-8592-database-migrations-1 Waiting 
+ Container smarttools-e3-runtime-8592-database-migrations-1 Waiting 
+ Container smarttools-e3-runtime-8592-database-migrations-1 Waiting 
+ Container smarttools-e3-runtime-8592-database-migrations-1 Waiting 
+ Container smarttools-e3-runtime-8592-database-migrations-1 Waiting 
+ Container smarttools-e3-runtime-8592-rabbitmq-1 Waiting 
+ Container smarttools-e3-runtime-8592-rabbitmq-1 Healthy 
+ Container smarttools-e3-runtime-8592-rabbitmq-1 Healthy 
+ Container smarttools-e3-runtime-8592-database-migrations-1 Exited 
+ Container smarttools-e3-runtime-8592-user-service-1 Starting 
+ Container smarttools-e3-runtime-8592-database-migrations-1 Exited 
+ Container smarttools-e3-runtime-8592-inventory-service-1 Starting 
+ Container smarttools-e3-runtime-8592-database-migrations-1 Exited 
+ Container smarttools-e3-runtime-8592-promotion-service-1 Starting 
+ Container smarttools-e3-runtime-8592-database-migrations-1 Exited 
+ Container smarttools-e3-runtime-8592-notification-service-1 Starting 
+ Container smarttools-e3-runtime-8592-database-migrations-1 Exited 
+ Container smarttools-e3-runtime-8592-payment-service-1 Starting 
+ Container smarttools-e3-runtime-8592-database-migrations-1 Exited 
+ Container smarttools-e3-runtime-8592-product-service-1 Starting 
+ Container smarttools-e3-runtime-8592-user-service-1 Started 
+ Container smarttools-e3-runtime-8592-notification-service-1 Started 
+ Container smarttools-e3-runtime-8592-rabbitmq-1 Waiting 
+ Container smarttools-e3-runtime-8592-database-migrations-1 Waiting 
+ Container smarttools-e3-runtime-8592-database-migrations-1 Waiting 
+ Container smarttools-e3-runtime-8592-notification-service-1 Waiting 
+ Container smarttools-e3-runtime-8592-notification-service-1 Waiting 
+ Container smarttools-e3-runtime-8592-rabbitmq-1 Waiting 
+ Container smarttools-e3-runtime-8592-inventory-service-1 Started 
+ Container smarttools-e3-runtime-8592-promotion-service-1 Started 
+ Container smarttools-e3-runtime-8592-payment-service-1 Started 
+ Container smarttools-e3-runtime-8592-product-service-1 Started 
+ Container smarttools-e3-runtime-8592-rabbitmq-1 Healthy 
+ Container smarttools-e3-runtime-8592-rabbitmq-1 Healthy 
+ Container smarttools-e3-runtime-8592-database-migrations-1 Exited 
+ Container smarttools-e3-runtime-8592-database-migrations-1 Exited 
+ Container smarttools-e3-runtime-8592-notification-service-1 Healthy 
+ Container smarttools-e3-runtime-8592-order-service-1 Starting 
+ Container smarttools-e3-runtime-8592-notification-service-1 Healthy 
+ Container smarttools-e3-runtime-8592-growth-service-1 Starting 
+ Container smarttools-e3-runtime-8592-order-service-1 Started 
+ Container smarttools-e3-runtime-8592-user-service-1 Waiting 
+ Container smarttools-e3-runtime-8592-inventory-service-1 Waiting 
+ Container smarttools-e3-runtime-8592-order-service-1 Waiting 
+ Container smarttools-e3-runtime-8592-payment-service-1 Waiting 
+ Container smarttools-e3-runtime-8592-product-service-1 Waiting 
+ Container smarttools-e3-runtime-8592-promotion-service-1 Waiting 
+ Container smarttools-e3-runtime-8592-growth-service-1 Started 
+ Container smarttools-e3-runtime-8592-user-service-1 Waiting 
+ Container smarttools-e3-runtime-8592-growth-service-1 Waiting 
+ Container smarttools-e3-runtime-8592-inventory-service-1 Waiting 
+ Container smarttools-e3-runtime-8592-order-service-1 Waiting 
+ Container smarttools-e3-runtime-8592-payment-service-1 Waiting 
+ Container smarttools-e3-runtime-8592-product-service-1 Waiting 
+ Container smarttools-e3-runtime-8592-promotion-service-1 Waiting 
+ Container smarttools-e3-runtime-8592-promotion-service-1 Healthy 
+ Container smarttools-e3-runtime-8592-product-service-1 Healthy 
+ Container smarttools-e3-runtime-8592-payment-service-1 Healthy 
+ Container smarttools-e3-runtime-8592-user-service-1 Healthy 
+ Container smarttools-e3-runtime-8592-inventory-service-1 Healthy 
+ Container smarttools-e3-runtime-8592-product-service-1 Healthy 
+ Container smarttools-e3-runtime-8592-payment-service-1 Healthy 
+ Container smarttools-e3-runtime-8592-promotion-service-1 Healthy 
+ Container smarttools-e3-runtime-8592-inventory-service-1 Healthy 
+ Container smarttools-e3-runtime-8592-user-service-1 Healthy 
+ Container smarttools-e3-runtime-8592-order-service-1 Healthy 
+ Container smarttools-e3-runtime-8592-dashboard-1 Starting 
+ Container smarttools-e3-runtime-8592-order-service-1 Healthy 
+ Container smarttools-e3-runtime-8592-growth-service-1 Healthy 
+ Container smarttools-e3-runtime-8592-storefront-1 Starting 
+ Container smarttools-e3-runtime-8592-dashboard-1 Started 
+ Container smarttools-e3-runtime-8592-storefront-1 Started 
+ Container smarttools-e3-runtime-8592-growth-service-1 Waiting 
+ Container smarttools-e3-runtime-8592-dashboard-1 Waiting 
+ Container smarttools-e3-runtime-8592-notification-service-1 Waiting 
+ Container smarttools-e3-runtime-8592-promotion-service-1 Waiting 
+ Container smarttools-e3-runtime-8592-database-migrations-1 Waiting 
+ Container smarttools-e3-runtime-8592-order-service-1 Waiting 
+ Container smarttools-e3-runtime-8592-postgres-1 Waiting 
+ Container smarttools-e3-runtime-8592-inventory-service-1 Waiting 
+ Container smarttools-e3-runtime-8592-user-service-1 Waiting 
+ Container smarttools-e3-runtime-8592-storefront-1 Waiting 
+ Container smarttools-e3-runtime-8592-rabbitmq-1 Waiting 
+ Container smarttools-e3-runtime-8592-payment-service-1 Waiting 
+ Container smarttools-e3-runtime-8592-product-service-1 Waiting 
+ Container smarttools-e3-runtime-8592-product-service-1 Healthy 
+ Container smarttools-e3-runtime-8592-user-service-1 Healthy 
+ Container smarttools-e3-runtime-8592-notification-service-1 Healthy 
+ Container smarttools-e3-runtime-8592-order-service-1 Healthy 
+ Container smarttools-e3-runtime-8592-promotion-service-1 Healthy 
+ Container smarttools-e3-runtime-8592-inventory-service-1 Healthy 
+ Container smarttools-e3-runtime-8592-database-migrations-1 Exited 
+ Container smarttools-e3-runtime-8592-payment-service-1 Healthy 
+ Container smarttools-e3-runtime-8592-postgres-1 Healthy 
+ Container smarttools-e3-runtime-8592-rabbitmq-1 Healthy 
+ Container smarttools-e3-runtime-8592-growth-service-1 Healthy 
+ Container smarttools-e3-runtime-8592-storefront-1 Healthy 
+ Container smarttools-e3-runtime-8592-dashboard-1 Healthy 
+NAME                                                IMAGE                                                                     COMMAND                  SERVICE                CREATED          STATUS                      PORTS
+smarttools-e3-runtime-8592-dashboard-1              sha256:ef3c3cdc0d7a7b18c26bc3ff3c2ab2bf4bb9c0ae79bdd97dbbc08cc112e65f77   "/server"                dashboard              23 seconds ago   Up 5 seconds (healthy)      4000/tcp
+smarttools-e3-runtime-8592-database-migrations-1    sha256:d4f7c7f5b9e3b8d559dd8285b99b18024e8c1ed1ae611cedd76dbc1dc0e50eb6   "/bin/sh /sql/migrat…"   database-migrations    23 seconds ago   Exited (0) 17 seconds ago   
+smarttools-e3-runtime-8592-growth-service-1         sha256:48da33863dce280c1da823174b5fa8b1521c7fb6bc613329034e932aee2ef2cd   "/app/server"            growth-service         23 seconds ago   Up 11 seconds (healthy)     3000/tcp
+smarttools-e3-runtime-8592-inventory-service-1      sha256:459b7452f7e02a72d1fd1f2652f5963b0097f40b44d3dbbbf47bad47a1531926   "/app/server"            inventory-service      23 seconds ago   Up 16 seconds (healthy)     3000/tcp
+smarttools-e3-runtime-8592-notification-service-1   sha256:3c0c6dfed4f8298828a6200cc216689f0db98a8ee7371e8c827a80d7db87724e   "/app/server"            notification-service   23 seconds ago   Up 16 seconds (healthy)     3000/tcp
+smarttools-e3-runtime-8592-order-service-1          sha256:c83c2eb7023e61c0cd6217ace3a2e6ca2174ab6dd04b06e59f9d2d7949217a4f   "/app/server"            order-service          23 seconds ago   Up 11 seconds (healthy)     3000/tcp
+smarttools-e3-runtime-8592-payment-service-1        sha256:9d9f1bee2215347765f3067553aa4d14b71479750ac01ffba5196cbed8cf4a21   "/app/server"            payment-service        23 seconds ago   Up 16 seconds (healthy)     3000/tcp
+smarttools-e3-runtime-8592-postgres-1               sha256:d4f7c7f5b9e3b8d559dd8285b99b18024e8c1ed1ae611cedd76dbc1dc0e50eb6   "docker-entrypoint.s…"   postgres               23 seconds ago   Up 23 seconds (healthy)     5432/tcp
+smarttools-e3-runtime-8592-product-service-1        sha256:0751b54ef6b20bccee7bc94967f7e8c06484bcbd9e9b93452d0915c8858ed6ab   "/app/server"            product-service        23 seconds ago   Up 16 seconds (healthy)     3000/tcp
+smarttools-e3-runtime-8592-promotion-service-1      sha256:f6b96d3fc5ca85b62bc974bb9e267b1f65319889d473670ea37b03d5ae375d2a   "/app/server"            promotion-service      23 seconds ago   Up 16 seconds (healthy)     3000/tcp
+smarttools-e3-runtime-8592-rabbitmq-1               rabbitmq:3.13.7-management-alpine                                         "docker-entrypoint.s…"   rabbitmq               23 seconds ago   Up 23 seconds (healthy)     4369/tcp, 5671-5672/tcp, 15671-15672/tcp, 15691-15692/tcp, 25672/tcp
+smarttools-e3-runtime-8592-storefront-1             sha256:7d444eb03a6109dfb1a79a1fd98860cc1eec3c1cb230a3705ea5a70f953e7dc5   "/app/server"            storefront             23 seconds ago   Up 5 seconds (healthy)      3000/tcp
+smarttools-e3-runtime-8592-user-service-1           sha256:c791cb276cab80f11aebbbc19f8d6dcdba6744a5aee60ffe5a2c2b300ed039e9   "/app/server"            user-service           23 seconds ago   Up 16 seconds (healthy)     3000/tcp
+user-service /readyz PASS
+product-service /readyz PASS
+order-service /readyz PASS
+payment-service /readyz PASS
+inventory-service /readyz PASS
+promotion-service /readyz PASS
+notification-service /readyz PASS
+growth-service /readyz PASS
+Storefront and dashboard health probes PASS

@@ -1,0 +1,8 @@
+{
+  "case": "postgres",
+  "artifact_received": true,
+  "image_build_exit": {
+    "postgres": 0
+  },
+  "validator_exit": 0
+}

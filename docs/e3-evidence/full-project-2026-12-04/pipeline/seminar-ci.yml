@@ -1,0 +1,42 @@
+name: SmartTools full acceptance
+on:
+  push:
+    branches: ['codex/e3-full-acceptance-*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test every Go module
+        run: |
+          set -euo pipefail
+          while IFS= read -r module; do
+            (cd "$(dirname "$module")" && go test ./...)
+          done < <(git ls-files '*go.mod')
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [user, product, order, payment, inventory, promotion, notification, growth, storefront, dashboard, postgres, ops]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build image
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          case "$TARGET" in
+            dashboard) docker build dashboard ;;
+            postgres) docker build database ;;
+            ops) docker build --file ops/Dockerfile . ;;
+            *) docker build --build-arg "SERVICE=$TARGET" . ;;
+          esac

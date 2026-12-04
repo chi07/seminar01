@@ -1,0 +1,50 @@
+2026-12-04 11:37:20 +07
+NAME                                        STATUS   ROLES    AGE   VERSION
+gke-smarttools-seminar-demo-962596fc-m00c   Ready    <none>   10d   v1.36.4-gke.2377000
+gke-smarttools-seminar-demo-ea482a92-kw5h   Ready    <none>   10d   v1.36.4-gke.2377000
+NAME                                   READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/cloudflared            1/1     1            1           9d
+deployment.apps/dashboard              1/1     1            1           10d
+deployment.apps/growth-service         1/1     1            1           10d
+deployment.apps/inventory-service      1/1     1            1           10d
+deployment.apps/notification-service   1/1     1            1           10d
+deployment.apps/order-service          1/1     1            1           10d
+deployment.apps/payment-service        1/1     1            1           10d
+deployment.apps/product-service        1/1     1            1           10d
+deployment.apps/promotion-service      1/1     1            1           10d
+deployment.apps/storefront             1/1     1            1           10d
+deployment.apps/user-service           1/1     1            1           10d
+
+NAME                        READY   AGE
+statefulset.apps/postgres   1/1     10d
+statefulset.apps/rabbitmq   1/1     10d
+
+NAME                            STATUS     COMPLETIONS   DURATION   AGE
+job.batch/database-migrations   Complete   1/1           7s         10d
+
+NAME                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/postgres-data   Bound    pvc-71f59cf8-cbbe-4fad-bb9a-da7997a4e305   10Gi       RWO            standard-rwo   <unset>                 10d
+persistentvolumeclaim/product-media   Bound    pvc-d8960681-6d9a-4a68-8772-08c1d3864366   10Gi       RWO            standard-rwo   <unset>                 10d
+persistentvolumeclaim/rabbitmq-data   Bound    pvc-23eed1de-3a93-45b5-bfe5-e11cd66123a1   10Gi       RWO            standard-rwo   <unset>                 10d
+
+NAME                           TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)    AGE
+service/dashboard              ClusterIP   10.5.0.195   <none>        4000/TCP   10d
+service/growth-service         ClusterIP   10.5.0.197   <none>        3000/TCP   10d
+service/inventory-service      ClusterIP   10.5.0.139   <none>        3000/TCP   10d
+service/notification-service   ClusterIP   10.5.0.218   <none>        3000/TCP   10d
+service/order-service          ClusterIP   10.5.0.182   <none>        3000/TCP   10d
+service/payment-service        ClusterIP   10.5.0.53    <none>        3000/TCP   10d
+service/postgres               ClusterIP   10.5.0.239   <none>        5432/TCP   10d
+service/product-service        ClusterIP   10.5.0.64    <none>        3000/TCP   10d
+service/promotion-service      ClusterIP   10.5.0.69    <none>        3000/TCP   10d
+service/rabbitmq               ClusterIP   10.5.0.105   <none>        5672/TCP   10d
+service/storefront             ClusterIP   10.5.0.101   <none>        3006/TCP   10d
+service/user-service           ClusterIP   10.5.0.176   <none>        3000/TCP   10d
+
+NAME                                                     POD-SELECTOR                                                                                                                                  AGE
+networkpolicy.networking.k8s.io/backend-clients          app in (growth-service,inventory-service,notification-service,order-service,payment-service,product-service,promotion-service,user-service)   10d
+networkpolicy.networking.k8s.io/cloudflared-dashboard    app=dashboard                                                                                                                                 9d
+networkpolicy.networking.k8s.io/cloudflared-storefront   app=storefront                                                                                                                                9d
+networkpolicy.networking.k8s.io/default-deny-ingress     <none>                                                                                                                                        10d
+networkpolicy.networking.k8s.io/postgres-clients         app in (postgres)                                                                                                                             10d
+networkpolicy.networking.k8s.io/rabbitmq-clients         app in (rabbitmq)                                                                                                                             10d

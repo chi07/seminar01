@@ -1,6 +1,117 @@
-# Báo cáo từng bước — SmartTools, Seminar E3
+# Báo cáo Seminar E3 theo slide — SmartTools, Nhóm 09
 
-Ngày thực hiện 24/11/2026. Đề tài **AI trong CI/CD và hạ tầng dạng mã**.
+Đợt pilot và triển khai được ghi ngày 24/11/2026. Bản báo cáo theo slide cập nhật ngày 04/12/2026. Đề tài **AI trong CI/CD và hạ tầng dạng mã**.
+
+## Kịch bản thuyết trình
+
+Mẫu HUST dùng tiêu đề nền đỏ, thân trắng, logo chân trang. Mỗi slide giữ tối đa một hình hoặc một bảng. Lời dẫn khoảng 35–45 giây mỗi slide.
+
+### Slide 1 — Câu hỏi nghiên cứu
+
+**Trên slide** · Sinh Dockerfile, pipeline, Terraform · Tự sửa khi build hỏng · Đo kết quả và lỗi cấu hình
+
+**Lời dẫn.** Nhóm đánh giá Codex trên SmartTools, một hệ thống thương mại điện tử có tám backend, Storefront và Dashboard. Bài toán gồm hai phần. Phần sinh đánh giá cấu hình tạo từ yêu cầu, còn phần tự sửa đánh giá khả năng khôi phục khi đã có file hỏng và log. Nhóm dựa vào kiểm tra thực thi theo tinh thần SWE-bench, đồng thời công bố điều kiện chấp nhận cụ thể cho cấu hình CI và Terraform. Ba câu hỏi nghiên cứu ở phần sau xác định phạm vi của từng phép đo.
+
+**Chuyển.** Trước hết cần xác định đầy đủ những image mà dự án tự build.
+
+### Slide 2 — Toàn bộ Docker của SmartTools
+
+| Dockerfile | Build context | Đầu ra cần build |
+|---|---|---|
+| `Dockerfile` | Repo root | 9 biến thể `SERVICE` gồm user, product, order, payment, inventory, promotion, notification, growth và storefront |
+| `dashboard/Dockerfile` | `dashboard/` | Dashboard |
+| `database/Dockerfile` | `database/` | PostgreSQL dùng chung cho database và migration |
+| `ops/Dockerfile` | Repo root | Một image chứa `dlqctl` và `loadtest` |
+
+**Lời dẫn.** Nhóm lấy phạm vi trực tiếp từ Dockerfile và cấu hình Compose. Tệp gốc dùng chung cho tám backend và Storefront, nên một lần sinh tệp cần chín lượt build. Dashboard có ngữ cảnh riêng. PostgreSQL và migration dùng cùng một image, còn hai công cụ vận hành dùng chung image ops. Tổng cộng nhóm yêu cầu sinh bốn tệp và kiểm chứng mười hai đầu ra build. RabbitMQ và các thành phần quan sát trong Compose dùng image có sẵn.
+
+**Chuyển.** Mỗi cấu hình cần vượt qua những điều kiện nào thì mới được tính đạt? [Kiểm kê Compose](COMPOSE_INVENTORY.md)
+
+### Slide 3 — Tiêu chí chấp nhận bài sinh
+
+| Hạng mục | Điều kiện chấp nhận | Bằng chứng hiện có |
+|---|---|---|
+| Docker | Có đủ 4 tệp tại đúng vị trí. Cả 12 build thành công, trong đó Dockerfile chung phải đạt cả 9 biến thể. Kiểm tra chạy ứng dụng, migration và entrypoint công cụ ghi riêng theo từng image | Lượt mở rộng **PASS** với 4/4 Dockerfile và 12/12 image build cục bộ. Smoke cục bộ đạt 10/10 ứng dụng, 8/8 DB qua restore và hai entrypoint ops chạy được |
+| Pipeline | Workflow hợp lệ, quyền tối thiểu, checkout ghim SHA, chạy test hiện có và build đủ ma trận Docker trên GitHub-hosted runner | Workflow sinh mới **PASS** trên GitHub-hosted runner tại commit `9ea1fb7`: 12 job build và 1 job test |
+| Terraform | Fixture E3 qua fmt, init, validate và plan. Hạ tầng GKE có plan theo phạm vi cloud và hồ sơ triển khai riêng | Fixture sinh mới **PASS** qua fmt, init, validate và plan. Có hồ sơ Terraform GKE ở đợt triển khai |
+
+**Lời dẫn.** Nhóm chấm Docker theo hai mẫu số, bốn tệp và mười hai image. Build thành công xác nhận image được tạo. Khả năng chạy cần kiểm tra thêm theo vai trò, chẳng hạn readiness của backend, đường truy cập Dashboard hoặc migration của PostgreSQL. Với pipeline, nhóm cần log GitHub cho đủ các bước yêu cầu. Terraform có hai nơi kiểm chứng: fixture cục bộ cho bài AI và hồ sơ cloud cho GKE. Mỗi kết quả trên slide được đọc cùng phạm vi và bằng chứng tương ứng.
+
+**Chuyển.** Ở bài tự sửa, nhóm bắt đầu từ một bản chuẩn đã chạy được.
+
+### Slide 4 — Thiết kế tự sửa có đối chứng
+
+**Một hình** · Bản chuẩn PASS → Chèn lỗi → Xác nhận FAIL → Chạy lại nguyên trạng hoặc gọi AI → Kiểm tra lại và lưu diff
+
+**Lời dẫn.** Đợt lặp dùng ba lỗi: tệp module không tồn tại trong Dockerfile, tên Dockerfile sai trong workflow và biến chưa khai báo trong Terraform. Mỗi lỗi lặp ba lần trên bản sao mới. Nhánh đối chứng chạy lại cấu hình hỏng một lần. Nhánh Codex nhận tệp và log ban đầu với tối đa ba lời gọi độc lập. Runner kiểm tra bản sửa trước khi thực thi và ghi riêng phản hồi bị từ chối, lỗi môi trường, log chạy lại và diff. Đây là phép đo khôi phục trên ba loại lỗi đã chọn.
+
+**Chuyển.** Ca Dockerfile cho thấy một bản sửa cụ thể đã đi qua đủ các bước.
+
+### Slide 5 — Demo một lỗi Dockerfile
+
+**Trên slide** · `pkg/missing.mod → pkg/go.mod` · Build lỗi 1 → Build sau sửa 0
+
+**Lời dẫn.** Nhóm mở log của bản chuẩn rồi mở log sau khi chèn lỗi. Docker báo thiếu tệp vì lệnh COPY trỏ vào đường dẫn không tồn tại. Nhánh chạy lại nguyên trạng vẫn thất bại. Codex nhận đúng file và log, trả bản sửa một dòng để khôi phục đường dẫn module. Runner chấp nhận diff và dùng lại lệnh build của ca user-service, lần này mã thoát bằng 0. Đây là ca minh họa cho cơ chế sửa và nguồn bằng chứng của một lượt PASS.
+
+**Chuyển.** Tiếp theo là kết quả tổng hợp của cả đợt lặp. [Log và diff demo](e3-evidence/replication/round-1)
+
+### Slide 6 — Kết quả và phân loại lỗi
+
+**Trên slide** · Mở rộng **4/4 Dockerfile, 12/12 image** · Pilot sinh **2/3**, AI tự sửa **6/9**, chạy lại **0/9**
+
+**Lời dẫn.** Lượt mở rộng sinh đủ bốn Dockerfile và build được cả mười hai image. Workflow và Terraform fixture đều qua kiểm chứng. Trong pilot riêng, hai trên ba cấu hình sinh qua bộ kiểm tra cục bộ. Nhánh AI khôi phục sáu trên chín lượt lỗi, gồm ba lượt Dockerfile và ba lượt Terraform. Nhánh chạy lại nguyên trạng khôi phục không trên chín. Riêng workflow, sáu phản hồi bị bộ chấp nhận từ chối và có một lần gọi hết thời gian. Phân tích hậu nghiệm cho thấy năm phản hồi YAML tương đương cấu hình chuẩn. Nhóm giữ nhãn gốc và báo riêng ảnh hưởng của định dạng lên phép chấm.
+
+**Chuyển.** Để chứng minh pipeline chạy trên runner thật, nhóm dùng hồ sơ CI có commit và run ID. [Số liệu](e3-evidence/replication/summary.csv) · [Đối chiếu YAML](e3-evidence/replication/pipeline-format-audit.csv)
+
+### Slide 7 — GitHub Actions chạy thật
+
+Dùng nội dung, lời dẫn và bằng chứng trong [báo cáo CI theo slide](GITHUB_ACTIONS_REPORT.md).
+
+### Slide 8 — Terraform và hạ tầng GKE
+
+Dùng nội dung, lời dẫn và bằng chứng trong [báo cáo hạ tầng theo slide](GKE_INFRA_REPORT.md).
+
+### Slide 9 — Release và smoke test trên GKE
+
+Dùng nội dung, lời dẫn và bằng chứng trong [báo cáo release theo slide](GKE_RELEASE_REPORT.md).
+
+### Slide 10 — Kết luận theo tiêu chí chấp nhận
+
+**Trên slide** · Docker **12/12** · CI **13/13 job** · GKE **10/10 HTTP** · Pilot sửa **6/9**
+
+**Lời dẫn.** Bài thực nghiệm xác nhận Codex đã sửa được một số lỗi cấu hình và cho thấy bộ chấm ảnh hưởng trực tiếp tới tỷ lệ quan sát. Phạm vi Docker đầy đủ của SmartTools là bốn tệp và mười hai image. Lượt mở rộng build thành công 12/12 image. Workflow đạt 13/13 job trên GitHub, gồm mười hai job build và một job test. GKE đạt 10/10 điểm HTTP trong lần kiểm tra lại. Bằng chứng cần đọc đúng theo commit, ngày thực hiện và phạm vi kiểm tra.
+
+**Chuyển sang phản biện.** Nhóm có thể truy từ một kết quả về prompt, cấu hình, diff và log tương ứng.
+
+### Bảng chấp nhận và cách ghi kết quả
+
+| Tiêu chí | Trạng thái | Bằng chứng hoặc phần còn thiếu |
+|---|---|---|
+| Gate 0 · Kiểm kê và thiết kế | **PASS** cho kiểm kê phạm vi build. **NOT RUN** cho xác nhận toàn bộ gate | Đã xuất kiểm kê 21 service Compose gồm profiles, phụ thuộc, cổng, mount và tên biến. Có ma trận 4 tệp/12 image, yêu cầu GKE và nhật ký quyết định. [Kiểm kê](e3-evidence/full-project-2026-12-04/compose-inventory.tsv) Cần rà đầy đủ các điều kiện và cập nhật giả định chi phí theo cấu hình nộp |
+| Gate 1 · Kiểm tra tĩnh và build | **PASS** cho 12/12 image, 13/13 job CI và fixture Terraform | Log build từng image, run GitHub và log Terraform. Kiểm tra chính sách cho 33 tài nguyên và server dry-run đạt. [Hồ sơ hạ tầng](GKE_INFRA_REPORT.md) |
+| Gate 2 · Cluster smoke | **PASS** cho smoke GKE 10/10 và restore PostgreSQL cục bộ. **NOT RUN** cho nghiệm thu toàn gate | Có đủ bằng chứng rollout, migration, tám DB, RabbitMQ, frontend và dữ liệu PostgreSQL sau restart. Restore toàn cụm và mất zone còn mở. Chi phí thực tế bị chặn do quyền xem project trong Billing Console |
+
+Lượt mở rộng sinh đủ **4/4** tệp, cho build đạt **4/4** tệp và **12/12** image. Ghi riêng lỗi nội dung cấu hình, từ chối định dạng, lỗi công cụ hoặc hạ tầng và hạng mục chưa chạy. Với dữ liệu pilot, giữ tử số và mẫu số gốc. [Tiêu chí chấp nhận](ACCEPTANCE_CRITERIA.md)
+
+**Cách chạy ma trận Docker hiện hành.** Từ checkout ứng dụng, dùng `python3 experiments/generate.py --docker-only --output <thư-mục-mới>`. Sau khi rà tệp sinh, thêm `--verify` và giữ cùng thư mục để chạy build. Codex CLI báo model không khả dụng cho tài khoản, nên đầu ra mở rộng được sinh với ngữ cảnh trực tiếp trong Codex Desktop. Docker daemon được truy cập trong lượt kiểm chứng đã cấp quyền.
+
+---
+
+## Hồ sơ thực nghiệm và phụ lục
+
+## Kết quả mở rộng ngày 04/12/2026
+
+| Hạng mục | Kết quả | Minh chứng |
+|---|---|---|
+| Sinh Dockerfile theo toàn bộ dự án | **4/4** tệp nhận được, **4/4** tệp qua build. Bốn tệp sinh dùng ngữ cảnh repo trong phiên Desktop | [Nguồn đầu ra](e3-evidence/full-project-2026-12-04/PROVENANCE.md) |
+| Build image cục bộ | **12/12**, gồm đủ chín biến thể Go, Dashboard, PostgreSQL và ops | [Kết quả JSON từng nhóm](e3-evidence/full-project-2026-12-04/docker-results.log) |
+| Runtime image mới | **PASS** cho 10/10 ứng dụng trong Compose cô lập, migration, PostgreSQL và RabbitMQ. Hai chương trình trong image ops khởi động được | [Compose smoke](e3-evidence/full-project-2026-12-04/compose-core-smoke.log) · [Ops smoke](e3-evidence/full-project-2026-12-04/ops/runtime.log) |
+| GitHub-hosted CI | **13/13** job, gồm 12 job build và 1 job test. Commit `9ea1fb7` trên nhánh thử nghiệm riêng | [Run 47268317549](https://github.com/chi07/e-commerce/actions/runs/47268317549) |
+| Terraform sinh mới | **PASS** cho fmt, init, validate và plan. Plan có 1 tạo, 0 sửa, 0 hủy | [Log Terraform](e3-evidence/full-project-2026-12-04/terraform/validation.log) |
+| Kiểm tra lại GKE | **10/10** điểm HTTP, 8 DB, migration Complete, broker kết nối được | [Log smoke](gke-release-evidence/current-2026-12-04/smoke.log) |
+| Backup/restore PostgreSQL thử nghiệm | **PASS**. Chạy lại migration và diễn tập backup/restore bằng script của dự án cho 8/8 DB trong container cô lập. Khôi phục thêm một bản ghi tổng hợp | [Log 8 DB](e3-evidence/full-project-2026-12-04/postgres/project-backup-restore.log) · [Log restore bản ghi](e3-evidence/full-project-2026-12-04/postgres/restore-drill.log) |
+
+Đợt mở rộng dùng Codex Desktop với bối cảnh repo đã đọc. Chỉ số sửa 6/9 và đối chứng 0/9 vẫn thuộc đợt pilot CLI. Kết quả 12/12 là tỷ lệ build image của một lượt sinh mở rộng. Kết quả 10/10 thuộc các image đang chạy trên GKE tại thời điểm kiểm tra.
 
 ## Tóm tắt
 
@@ -116,11 +227,9 @@ Lặp lại bài sinh một lần cho mỗi artifact với cùng mô tả. Đã 
 
 Tỉ lệ được validator cục bộ chấp nhận ngay lần đầu là **2/3** cho đợt này. Đây là phép đo acceptance của harness. Ca workflow cần được xem là từ chối do biểu diễn, chưa đủ bằng chứng để quy thành lỗi workflow thực thi. [Nguồn cú pháp GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) · [Prompt và đầu ra thô](e3-evidence/replication/generation)
 
-## Bước 5 — GitHub Actions và GKE · NOT RUN
+## Kiểm chứng tích hợp sau pilot
 
-- Workflow pilot nằm ở `projects/e-commerce/.github/workflows/seminar-ci.yml`. GitHub-hosted runner chưa chạy vì workflow mới hiện ở workspace cục bộ, chưa có ref trên remote chứa workflow.
-- Terraform GKE, release lên GKE và smoke test cluster chưa chạy. Kết quả `plan` trong pilot là của fixture local. Giai đoạn GKE cần xác nhận project đích, ngân sách, requests của workload và phạm vi thao tác cloud. Database, lưu trữ media, IAM và đường kết nối từ runner là các quyết định mở.
-- GCP chỉ được kiểm tra cấu hình đăng nhập và project mặc định. Chưa bật API, push image, provision, apply hay thay đổi DNS từ phiên thực nghiệm.
+Workflow tham chiếu đã build `user-service` trên GitHub-hosted runner trong pilot. Run mở rộng 47268317549 đã chạy đủ 12 job build và một job test. Triển khai GKE sau đó có hồ sơ riêng về Terraform, rollout, migration và smoke test. Phản hồi AI sinh hoặc sửa workflow trong đợt lặp chưa được chạy trên GitHub. Terraform của bài sinh và sửa dùng fixture cục bộ. [CI](GITHUB_ACTIONS_REPORT.md) · [Hạ tầng](GKE_INFRA_REPORT.md) · [Release](GKE_RELEASE_REPORT.md)
 
 ## Kết luận
 
@@ -128,7 +237,7 @@ Codex đã sinh được cấu hình có thể build hoặc lập kế hoạch t
 
 ## Tái chạy trên bản sao thử nghiệm
 
-Chạy trong `projects/e-commerce` với Docker hoạt động và Codex CLI đã xác thực. Mỗi lệnh sử dụng thư mục kết quả riêng. Khi chạy `--verify`, kiểm tra nội dung artifact trước vì validator thực thi Dockerfile hoặc Terraform.
+Chạy trong checkout `src/e-commerce` tại workspace hiện tại với Docker hoạt động và Codex CLI đã xác thực. Mỗi lệnh sử dụng thư mục kết quả riêng. Khi chạy `--verify`, kiểm tra nội dung artifact trước vì validator thực thi Dockerfile hoặc Terraform.
 
 ```bash
 pilot_dir=$(mktemp -d)
@@ -149,13 +258,13 @@ PYTHONDONTWRITEBYTECODE=1 python3 experiments/generate.py --verify --output "$ge
 |---|---|---|
 | Codex CLI | Đối tượng nghiên cứu. Sinh file, sửa cấu hình từ thông báo lỗi. | Prompt sinh và artifact xuất ra của pilot được lưu trong generation. Đợt lặp lưu prompt đầy đủ, câu trả lời trước chuẩn hóa và model do CLI báo khi có. |
 | Codex trong ứng dụng | Hỗ trợ viết runner, rà tài liệu, tổng hợp số liệu và soạn tài liệu bảo vệ. | Mã runner, log validator, các bảng kết quả và nhật ký hội thoại. |
-| Docker, GitHub Actions, Terraform | Công cụ thực thi hoặc mục tiêu kiểm tra. | Exit code và log; runner GitHub từ xa được đánh dấu chưa chạy. |
+| Docker, GitHub Actions, Terraform | Công cụ thực thi hoặc mục tiêu kiểm tra. | Exit code và log; run GitHub của workflow tham chiếu lưu riêng trong báo cáo CI. |
 
 Pilot cũ chưa lưu đầy đủ phản hồi bị từ chối và chưa lưu định danh model. Giữ nguyên khoảng trống đó. Các nguồn được đối chiếu với bài gốc hoặc tài liệu nhà cung cấp khi soạn. Từng thành viên cần đọc và xác nhận các nguồn thuộc phần mình trình bày, đối chiếu ít nhất một hàng kết quả với log và diễn giải được mẫu số.
 
 ## Phụ lục — Bảo vệ và đóng góp cá nhân
 
-Kịch bản tham chiếu 10 phút, điều chỉnh theo thời lượng giảng viên giao. [Slide bảo vệ SmartTools](presentation/SmartTools-E3-Pilot.pptx)
+Kịch bản tham chiếu 10 phút, điều chỉnh theo thời lượng giảng viên giao. [Deck pilot để đối chiếu](presentation/SmartTools-E3-Pilot.pptx)
 
 | Thời gian | Nội dung | Việc cần tập |
 |---|---|---|

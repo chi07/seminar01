@@ -1,0 +1,8 @@
+{
+  "case": "dashboard",
+  "artifact_received": true,
+  "image_build_exit": {
+    "dashboard": 0
+  },
+  "validator_exit": 0
+}

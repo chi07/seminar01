@@ -1,0 +1,16 @@
+{
+  "case": "docker",
+  "artifact_received": true,
+  "image_build_exit": {
+    "user": 0,
+    "product": 0,
+    "order": 0,
+    "payment": 0,
+    "inventory": 0,
+    "promotion": 0,
+    "notification": 0,
+    "growth": 0,
+    "storefront": 0
+  },
+  "validator_exit": 0
+}

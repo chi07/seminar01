@@ -1,0 +1,86 @@
+
+=== pkg ===
+?   	ecommerce/pkg/broker	[no test files]
+?   	ecommerce/pkg/config	[no test files]
+?   	ecommerce/pkg/database	[no test files]
+?   	ecommerce/pkg/health	[no test files]
+?   	ecommerce/pkg/healthcheckcmd	[no test files]
+?   	ecommerce/pkg/middleware	[no test files]
+?   	ecommerce/pkg/observability	[no test files]
+?   	ecommerce/pkg/outbox	[no test files]
+?   	ecommerce/pkg/pagination	[no test files]
+?   	ecommerce/pkg/payment	[no test files]
+?   	ecommerce/pkg/response	[no test files]
+?   	ecommerce/pkg/sanitize	[no test files]
+?   	ecommerce/pkg/server	[no test files]
+?   	ecommerce/pkg/validator	[no test files]
+
+=== cmd ===
+?   	ecommerce/cmd/dlqctl	[no test files]
+?   	ecommerce/cmd/loadtest	[no test files]
+
+=== dashboard ===
+?   	ecommerce/dashboard	[no test files]
+
+=== services/growth ===
+?   	ecommerce/services/growth	[no test files]
+
+=== services/inventory ===
+?   	ecommerce/services/inventory	[no test files]
+?   	ecommerce/services/inventory/dto	[no test files]
+?   	ecommerce/services/inventory/handler	[no test files]
+?   	ecommerce/services/inventory/model	[no test files]
+?   	ecommerce/services/inventory/repository	[no test files]
+?   	ecommerce/services/inventory/worker	[no test files]
+
+=== services/notification ===
+?   	ecommerce/services/notification	[no test files]
+?   	ecommerce/services/notification/handler	[no test files]
+?   	ecommerce/services/notification/model	[no test files]
+?   	ecommerce/services/notification/provider	[no test files]
+?   	ecommerce/services/notification/repository	[no test files]
+?   	ecommerce/services/notification/worker	[no test files]
+
+=== services/order ===
+?   	ecommerce/services/order	[no test files]
+?   	ecommerce/services/order/dto	[no test files]
+?   	ecommerce/services/order/handler	[no test files]
+?   	ecommerce/services/order/model	[no test files]
+?   	ecommerce/services/order/notification	[no test files]
+?   	ecommerce/services/order/provider	[no test files]
+?   	ecommerce/services/order/repository	[no test files]
+
+=== services/payment ===
+?   	ecommerce/services/payment	[no test files]
+?   	ecommerce/services/payment/dto	[no test files]
+?   	ecommerce/services/payment/gateway	[no test files]
+?   	ecommerce/services/payment/handler	[no test files]
+?   	ecommerce/services/payment/model	[no test files]
+?   	ecommerce/services/payment/repository	[no test files]
+?   	ecommerce/services/payment/worker	[no test files]
+
+=== services/product ===
+?   	ecommerce/services/product	[no test files]
+?   	ecommerce/services/product/dto	[no test files]
+?   	ecommerce/services/product/handler	[no test files]
+?   	ecommerce/services/product/media	[no test files]
+?   	ecommerce/services/product/model	[no test files]
+?   	ecommerce/services/product/repository	[no test files]
+?   	ecommerce/services/product/service	[no test files]
+
+=== services/promotion ===
+?   	ecommerce/services/promotion	[no test files]
+?   	ecommerce/services/promotion/dto	[no test files]
+?   	ecommerce/services/promotion/handler	[no test files]
+?   	ecommerce/services/promotion/model	[no test files]
+?   	ecommerce/services/promotion/repository	[no test files]
+
+=== services/storefront ===
+?   	ecommerce/services/storefront	[no test files]
+
+=== services/user ===
+?   	ecommerce/services/user	[no test files]
+?   	ecommerce/services/user/dto	[no test files]
+?   	ecommerce/services/user/handler	[no test files]
+?   	ecommerce/services/user/model	[no test files]
+?   	ecommerce/services/user/repository	[no test files]
